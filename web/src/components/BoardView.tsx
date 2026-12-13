@@ -32,9 +32,12 @@ import {
   type Nudge,
 } from "../boards";
 import DraftPhoto from "./DraftPhoto";
+import BoardArt from "./BoardArt";
 import FamilyIcon from "./FamilyIcon";
+import Wedge from "./Wedge";
 import FlavorIcon from "./FlavorIcon";
 import { hasShareSheet, shareLink } from "../share";
+import { saveBoardImage } from "../boardImage";
 
 // The paper's published submission address (news tips and reader content).
 const NEWSROOM = "editor@wausaupilotandreview.com";
@@ -116,6 +119,8 @@ export default function BoardView({
 }: Props) {
   const [copied, setCopied] = useState<"idle" | "done" | "failed">("idle");
   const [pendingSize, setPendingSize] = useState<number | null>(null);
+  const boardArt = useRef<SVGSVGElement>(null);
+  const [pictured, setPictured] = useState<"idle" | "working" | "saved" | "failed">("idle");
   const tray = useRef<HTMLDivElement>(null);
   const confirmButton = useRef<HTMLButtonElement>(null);
   // Where focus lands once the board has re-rendered after an action, so a
@@ -183,6 +188,23 @@ export default function BoardView({
   }
   const sheet = hasShareSheet();
 
+  // The board as a picture: the drawing above plus the names, made in the
+  // browser. A phone offers its share sheet; a desk downloads the file.
+  async function savePicture() {
+    if (!boardArt.current || pictured === "working") return;
+    setPictured("working");
+    const result = await saveBoardImage(
+      boardArt.current,
+      picks.map((c) => ({
+        name: c.name,
+        maker: creameriesById.get(c.creamery_id)?.name ?? "",
+      })),
+      shareUrl,
+    );
+    setPictured(result === "failed" ? "failed" : result === "saved" ? "saved" : "idle");
+    if (result === "saved") window.setTimeout(() => setPictured("idle"), 2400);
+  }
+
   // Submissions go through the newsroom — the reader's own mail client, their
   // board's link prefilled, and the publication grant spelled out. Curation
   // lands in data/boards.json, so nothing reaches the gallery unreviewed.
@@ -235,6 +257,7 @@ export default function BoardView({
             className="s-photo"
           />
         )}
+        {!photo && <Wedge cheese={cheese} className="s-wedge" />}
         <span className="kicker">
           <FamilyIcon family={cheese.family} />
           {familyLabel(cheese.family)}
@@ -373,6 +396,8 @@ export default function BoardView({
           )}
         </div>
 
+        <BoardArt picks={picks} size={size} svgRef={boardArt} />
+
         <div
           className="board-tray"
           role="group"
@@ -412,6 +437,7 @@ export default function BoardView({
                     className="slot-photo"
                   />
                 )}
+                {!photo && <Wedge cheese={cheese} className="slot-wedge" />}
                 <span className="kicker">
                   <FamilyIcon family={cheese.family} />
                   {familyLabel(cheese.family)}
@@ -680,6 +706,28 @@ export default function BoardView({
                   ? "Board link copied"
                   : copied === "failed"
                     ? "Couldn't copy — the link is shown above the buttons"
+                    : ""}
+              </span>
+              <button
+                className="board-action quiet"
+                onClick={savePicture}
+                aria-busy={pictured === "working" || undefined}
+              >
+                {pictured === "working"
+                  ? "Drawing…"
+                  : pictured === "saved"
+                    ? "Saved ✓"
+                    : pictured === "failed"
+                      ? "Couldn't make the picture"
+                      : sheet
+                        ? "Share as a picture"
+                        : "Save as a picture"}
+              </button>
+              <span className="sr-only" role="status">
+                {pictured === "saved"
+                  ? "Board picture saved"
+                  : pictured === "failed"
+                    ? "Couldn't make the picture"
                     : ""}
               </span>
               <button className="board-action quiet" onClick={() => window.print()}>

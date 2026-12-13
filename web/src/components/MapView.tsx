@@ -4,6 +4,7 @@ import "leaflet/dist/leaflet.css";
 import type { Creamery } from "../types";
 import { labelRules, leafletLayer, paintRules, ShieldSymbolizer, type LabelRule } from "protomaps-leaflet";
 import { namedFlavor, type Flavor } from "@protomaps/basemaps";
+import relief from "../relief.json";
 import wisconsin from "../wisconsin.json";
 import counties from "../counties.json";
 import { mapsHref } from "../maps";
@@ -567,8 +568,30 @@ export default function MapView({
       maxDataZoom: DATA_ZOOM,
       backgroundColor: "#f6f2e9",
       attribution:
-        '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> &middot; <a href="https://protomaps.com">Protomaps</a>',
+        '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> &middot; <a href="https://protomaps.com">Protomaps</a> &middot; Relief: USGS',
     }).addTo(map.current);
+    // The lie of the land, between the basemap and everything else: one
+    // greyscale hillshade (scripts/terrain.py, USGS elevation) multiplied
+    // over the tiles, so the Driftless ridges and the Baraboo hills say why
+    // the creameries sit where they do. White is flat, and a multiply leaves
+    // white alone; served from the site, like the basemap.
+    const reliefPane = map.current.createPane("relief");
+    reliefPane.style.zIndex = "250";
+    reliefPane.style.pointerEvents = "none";
+    reliefPane.style.mixBlendMode = "multiply";
+    // Relief is a statewide story. Zoomed in to a county the image is
+    // stretched past its 215 m grain and would sit as grey smudges under the
+    // street names, so it thins with every step in and is gone by zoom 12.
+    const reliefAt = (zoom: number) =>
+      zoom <= 8 ? 0.85 : zoom >= 12 ? 0 : [0.55, 0.32, 0.16][Math.min(2, Math.floor(zoom) - 9)];
+    const reliefImage = L.imageOverlay(
+      `${import.meta.env.BASE_URL}map/relief.webp`,
+      relief.bounds as L.LatLngBoundsLiteral,
+      { pane: "relief", interactive: false, opacity: reliefAt(map.current.getZoom()) },
+    ).addTo(map.current);
+    map.current.on("zoomend", () => {
+      if (map.current) reliefImage.setOpacity(reliefAt(map.current.getZoom()));
+    });
     // The state's own outline under the pins, so the census reads as a map
     // *of Wisconsin* and not pins adrift on a grey canvas. U.S. Census Bureau
     // 2010 cartographic boundary file (1:5,000,000, public domain), simplified

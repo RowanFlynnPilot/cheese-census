@@ -406,6 +406,32 @@ them. When a creamery grants permission, its photos graduate to `Cheese.image`
 via the pipeline (`data/overrides/` + locally hosted assets) — never from this
 overlay.
 
+## Drawings, the board picture, the dial, the numbers, the relief
+
+- **Cheese drawings.** `src/wedge.ts` is a pure function from a cheese record
+  to a drawing spec (form, body colour, rind, eyes, veins, flecks, seed);
+  `components/Wedge.tsx` paints it as flat SVG faces with no gradients, clip
+  paths or ids, so a thousand on one page stay cheap. It is `aria-hidden`:
+  every fact it shows is in the text beside it. A dev draft photo replaces it.
+  New add-in terms need a colour in `FLECKS` or they simply draw no fleck.
+- **The drawn board and its picture.** `components/BoardArt.tsx` sets each
+  pick's drawing on a board, with a dashed place per empty slot. "Save as a
+  picture" (`src/boardImage.ts`) serialises that SVG, draws it to a canvas
+  with the title, the names and makers and the census line, and downloads a
+  PNG — or hands it to the share sheet on a phone. It runs entirely in the
+  browser. The embed iframe's `allow="web-share"` covers it.
+- **The flavor dial.** `components/FlavorWheel.tsx`: 22 petals in the six
+  palette families. Tags are present or absent, so petals are one length.
+  With `against`, solid = shared, outlined = new, grey stub = only the open
+  cheese has it; the row says the same in words ("shares nutty · adds sweet").
+- **By the Numbers** (`?view=numbers`). Counts only, one teal series per
+  chart, values printed on every bar; each bar, row and the originals tile is
+  a button into the catalog or the map. Lazy-loaded on first visit.
+- **Relief.** `public/map/relief.webp` is a greyscale hillshade laid in its
+  own Leaflet pane (`mix-blend-mode: multiply`, so white changes nothing).
+  Opacity steps down from zoom 9 and is zero from zoom 12. Rebuild with
+  `python scripts/terrain.py` from the repo root.
+
 ## Shareable views
 
 The active view lives in the URL, so a story or embed can link straight to it.

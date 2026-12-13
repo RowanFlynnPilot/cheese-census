@@ -15,7 +15,9 @@ import {
 import DraftPhoto from "./DraftPhoto";
 import FamilyIcon from "./FamilyIcon";
 import FlavorIcon from "./FlavorIcon";
+import FlavorWheel from "./FlavorWheel";
 import HeartButton from "./HeartButton";
+import Wedge from "./Wedge";
 import LogoMark from "./LogoMark";
 import { currentShareUrl, hasShareSheet, shareLink } from "../share";
 
@@ -52,6 +54,17 @@ interface Props {
   blurb: string | null;
   /** The maker's brand mark (draft overlay); null in production. */
   logoUrl: string | null;
+}
+
+/** What a similar cheese shares with this one and what it adds, in words —
+ *  the dial beside it says the same thing in shape. */
+function notesLine(mine: string[], theirs: string[]): string {
+  const shared = theirs.filter((f) => mine.includes(f));
+  const added = theirs.filter((f) => !mine.includes(f));
+  const parts: string[] = [];
+  if (shared.length) parts.push(`shares ${shared.map(labelize).join(", ")}`);
+  if (added.length) parts.push(`adds ${added.map(labelize).join(", ")}`);
+  return parts.join(" · ");
 }
 
 export default function CheeseDetail({
@@ -221,6 +234,14 @@ export default function CheeseDetail({
         </section>
       )}
 
+      <section className="specimen">
+        <Wedge cheese={cheese} className="detail-wedge" />
+        <p className="aka specimen-note">
+          Drawn from the census record: type, rind, age and add-ins. Not a
+          photograph.
+        </p>
+      </section>
+
       {cheese.description && (
         <section>
           <p className="summary">{cheese.description}</p>
@@ -248,6 +269,8 @@ export default function CheeseDetail({
 
       <section>
         <h3>Flavor notes</h3>
+        <div className="flavor-row">
+        <FlavorWheel flavor={cheese.flavor} className="detail-wheel" />
         <div className="tags">
           {cheese.flavor.map((f) => (
             <button
@@ -260,6 +283,7 @@ export default function CheeseDetail({
               {chipLabel(f)}
             </button>
           ))}
+        </div>
         </div>
         <p className="aka chip-hint">Tap a note or an ingredient to find every cheese that shares it.</p>
         {cheese.add_ins.length > 0 && (
@@ -326,7 +350,9 @@ export default function CheeseDetail({
                   {maker?.name}
                   {maker?.county ? ` · ${maker.county} Co.` : ""}
                 </span>
+                <span className="sim-notes">{notesLine(cheese.flavor, match.flavor)}</span>
               </span>
+              <FlavorWheel flavor={match.flavor} against={cheese.flavor} className="sim-wheel" />
               <span className="sim-score" aria-label={`match strength ${Math.round(score)} of 100`}>
                 <span className="sim-track">
                   <span className="sim-fill" style={{ width: `${Math.round(score)}%` }} />
@@ -336,7 +362,9 @@ export default function CheeseDetail({
             </button>
           ))}
           <p className="aka" style={{ marginTop: "0.5rem" }}>
-            Scored on family, texture, age, milk, flavor and add-ins — not on
+            On each dial, a solid petal is a flavor note the two share, an
+            outlined petal is new in that cheese, and a grey stub is a note
+            only this one has. Scored on family, texture, age, milk, flavor and add-ins — not on
             popularity.
           </p>
         </section>

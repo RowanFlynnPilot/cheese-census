@@ -12,6 +12,7 @@ import DraftPhoto from "./DraftPhoto";
 import FamilyIcon from "./FamilyIcon";
 import FlavorIcon from "./FlavorIcon";
 import HeartButton from "./HeartButton";
+import Wedge from "./Wedge";
 
 interface Props {
   cheese: Cheese;
@@ -86,6 +87,7 @@ function CheeseCard({
             className="card-photo"
           />
         )}
+        {!imageUrl && <Wedge cheese={cheese} className="card-wedge" />}
         <span className="kicker">
           <FamilyIcon family={cheese.family} />
           {familyLabel(cheese.family)}

@@ -4393,3 +4393,373 @@ main.viewport {
     break-inside: avoid;
   }
 }
+
+/* ── The drawn cheese ───────────────────────────────────────────────────────
+   A diagram of the census record (src/wedge.ts), not a photograph. It sits
+   on the card's own white like a specimen on a plate: no frame, no tint. */
+
+.wedge {
+  display: block;
+  flex: none;
+  overflow: visible;
+}
+
+.card-wedge {
+  width: 6.4rem;
+  height: auto;
+  margin: -0.1rem 0 0.1rem -0.25rem;
+}
+
+.cheese-card.compact .card-wedge {
+  width: 4.4rem;
+}
+
+.specimen {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+
+.detail-wedge {
+  width: 9.5rem;
+  height: auto;
+}
+
+.specimen .specimen-note {
+  margin: 0;
+  max-width: 16rem;
+}
+
+.slot-wedge,
+.s-wedge {
+  width: 4.6rem;
+  height: auto;
+  margin: -0.1rem 0 0 -0.2rem;
+}
+
+.trio-pick {
+  flex-direction: row;
+  align-items: center;
+  gap: 0.55rem;
+}
+
+.trio-wedge {
+  width: 3.4rem;
+  height: auto;
+}
+
+.trio-text {
+  display: flex;
+  flex-direction: column;
+  gap: 0.1rem;
+  min-width: 0;
+}
+
+@media print {
+  .wedge {
+    print-color-adjust: exact;
+    -webkit-print-color-adjust: exact;
+  }
+}
+
+/* The drawn board: the picks set out on a walnut paddle, above the tray that
+   names them. Capped so a 3-board does not tower over the page. */
+.board-art {
+  display: block;
+  width: 100%;
+  max-width: 640px;
+  height: auto;
+  margin: 0.2rem auto 0.9rem;
+}
+
+@media print {
+  .board-art {
+    display: none;
+  }
+}
+
+/* ── The flavor dial ────────────────────────────────────────────────────── */
+
+.flavor-wheel {
+  display: block;
+  flex: none;
+}
+
+.flavor-row {
+  display: flex;
+  align-items: center;
+  gap: 0.9rem;
+}
+
+.detail-wheel {
+  width: 5.25rem;
+  height: 5.25rem;
+}
+
+.sim-wheel {
+  width: 2.6rem;
+  height: 2.6rem;
+}
+
+.sim-notes {
+  display: block;
+  font-size: 0.78rem;
+  line-height: 1.35;
+  color: var(--ink-soft);
+}
+
+/* ── By the numbers ─────────────────────────────────────────────────────── */
+
+.numbers-pane {
+  position: absolute;
+  inset: 0;
+  background: var(--cream);
+}
+
+.numbers-scroll {
+  height: 100%;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+  scrollbar-color: var(--silver) transparent;
+}
+
+.numbers-inner {
+  max-width: 1020px;
+  margin: 0 auto;
+  padding: 1.6rem 1.25rem 3.5rem;
+}
+
+.numbers-inner section {
+  margin-top: 2.2rem;
+}
+
+.nb-hero h2 {
+  font-family: var(--display);
+  font-weight: 500;
+  font-size: clamp(1.7rem, 4.6vw, 3rem);
+  line-height: 1.14;
+  margin: 0.35rem 0 0.6rem;
+  max-width: 22ch;
+  text-wrap: balance;
+}
+
+.nb-big {
+  font-weight: 700;
+  color: var(--teal-dark);
+  font-variant-numeric: lining-nums;
+}
+
+.nb-lede,
+.nb-note {
+  color: var(--ink-soft);
+  max-width: 62ch;
+  margin: 0;
+  text-wrap: pretty;
+}
+
+.nb-lede {
+  font-size: 1rem;
+  line-height: 1.5;
+}
+
+.nb-note {
+  font-size: 0.88rem;
+  line-height: 1.45;
+  margin-bottom: 0.8rem;
+}
+
+.numbers-inner h3 {
+  font-family: var(--display);
+  font-weight: 600;
+  font-size: 1.3rem;
+  line-height: 1.2;
+  margin: 0 0 0.25rem;
+}
+
+/* One square per cheese, a family to a row. */
+.nb-units {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 0.15rem;
+}
+
+.nb-unit {
+  width: 100%;
+  display: grid;
+  grid-template-columns: 13.5rem minmax(0, 1fr);
+  gap: 0.9rem;
+  align-items: start;
+  border: 0;
+  border-top: 1px solid var(--rule);
+  background: none;
+  padding: 0.55rem 0.2rem;
+  font: inherit;
+  color: var(--ink);
+  text-align: left;
+  cursor: pointer;
+}
+
+.nb-unit-head {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+  font-size: 0.92rem;
+  font-weight: 600;
+}
+
+.nb-unit-head .fam {
+  width: 1.1rem;
+  height: 1.1rem;
+  fill: var(--teal-dark);
+  flex: none;
+}
+
+.nb-unit-name {
+  flex: 1;
+  min-width: 0;
+}
+
+.nb-unit-count,
+.nb-bar-value {
+  font-family: var(--mono);
+  font-size: 0.84rem;
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+}
+
+.nb-unit-grid {
+  display: block;
+  width: 100%;
+  max-width: 560px;
+  height: auto;
+}
+
+/* Figures that are a single number, not a chart. */
+.nb-tiles {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  gap: 0.6rem;
+}
+
+.nb-tile {
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+  background: #fff;
+  border: 1px solid var(--rule);
+  border-radius: 6px;
+  padding: 0.8rem 0.9rem;
+  font: inherit;
+  font-size: 0.88rem;
+  line-height: 1.35;
+  color: var(--ink);
+  text-align: left;
+}
+
+.nb-tile b {
+  font-family: var(--display);
+  font-weight: 600;
+  font-size: 2rem;
+  line-height: 1;
+  color: var(--teal-dark);
+  font-variant-numeric: lining-nums;
+}
+
+.nb-tile.is-door {
+  cursor: pointer;
+  border-color: var(--rule-strong);
+}
+
+.nb-pair {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0 2.4rem;
+}
+
+.nb-bars {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.nb-bar {
+  width: 100%;
+  min-height: 2rem;
+  display: grid;
+  grid-template-columns: 9.5rem minmax(0, 1fr) 2.6rem;
+  gap: 0.6rem;
+  align-items: center;
+  border: 0;
+  background: none;
+  padding: 0.16rem 0.2rem;
+  font: inherit;
+  font-size: 0.88rem;
+  color: var(--ink);
+  text-align: left;
+  cursor: pointer;
+}
+
+.nb-bar-label {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.nb-bar-track {
+  display: block;
+  height: 0.8rem;
+}
+
+.nb-bar-fill {
+  display: block;
+  height: 100%;
+  min-width: 2px;
+  background: var(--teal);
+  border-radius: 0 4px 4px 0;
+}
+
+.nb-bar-value {
+  text-align: right;
+}
+
+@media (hover: hover) {
+  .nb-unit:hover,
+  .nb-bar:hover {
+    background: var(--teal-tint);
+  }
+
+  .nb-bar:hover .nb-bar-fill {
+    background: var(--teal-dark);
+  }
+
+  .nb-tile.is-door:hover {
+    border-color: var(--teal);
+    box-shadow: var(--shadow);
+  }
+}
+
+.nb-unit:focus-visible,
+.nb-bar:focus-visible,
+.nb-tile.is-door:focus-visible {
+  outline: 2px solid var(--teal);
+  outline-offset: 2px;
+}
+
+@media (max-width: 760px) {
+  .nb-unit {
+    grid-template-columns: 1fr;
+    gap: 0.4rem;
+  }
+
+  .nb-pair {
+    grid-template-columns: 1fr;
+  }
+
+  .nb-bar {
+    min-height: 2.75rem;
+    grid-template-columns: 7.5rem minmax(0, 1fr) 2.4rem;
+  }
+}

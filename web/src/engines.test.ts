@@ -299,3 +299,49 @@ describe("this week's three", () => {
     expect(activeTrio([desk, sold], "2027-01-01")).toBeNull();
   });
 });
+
+import { wedgeSpec } from "./wedge";
+
+describe("wedgeSpec: the drawing is a function of the record", () => {
+  const base = {
+    id: "a--b",
+    name: "Cheddar",
+    creamery_id: "a",
+    family: "cheddar",
+    milk: ["cow"],
+    texture: "semi_hard",
+    age_band: "medium",
+    rind: "none",
+    flavor: ["sharp", "tangy"],
+    add_ins: [] as string[],
+    raw_milk: null,
+    trademarked: false,
+    wisconsin_original: false,
+    description: null,
+    description_generated: true,
+    image: null,
+    similar: [],
+  };
+
+  it("is stable: the same record always draws the same cheese", () => {
+    expect(wedgeSpec(base)).toEqual(wedgeSpec({ ...base }));
+  });
+
+  it("takes colour from the name only when the name states it", () => {
+    const orange = wedgeSpec(base).paste;
+    expect(wedgeSpec({ ...base, name: "White Cheddar" }).paste).not.toBe(orange);
+  });
+
+  it("draws a fleck set for every add-in and none without", () => {
+    expect(wedgeSpec(base).flecks).toEqual([]);
+    const s = wedgeSpec({ ...base, add_ins: ["dill", "garlic"] });
+    expect(s.flecks.map((f) => f.term)).toEqual(["dill", "garlic"]);
+  });
+
+  it("chooses the form from family and rind", () => {
+    expect(wedgeSpec(base).form).toBe("block");
+    expect(wedgeSpec({ ...base, family: "gouda_edam", rind: "wax" }).form).toBe("wedge");
+    expect(wedgeSpec({ ...base, family: "curds", name: "Cheese Curds" }).form).toBe("curds");
+    expect(wedgeSpec({ ...base, family: "blue", rind: "natural" }).veins).toBe(true);
+  });
+});

@@ -79,6 +79,7 @@ import type { Cheese } from "./types";
 // Leaflet and its stylesheet are a third of the bundle and only the map view
 // needs them: they load the first time that view shows.
 const MapView = lazy(() => import("./components/MapView"));
+const NumbersView = lazy(() => import("./components/NumbersView"));
 
 // Flip to "reviewed" once data/overrides/ has been through editorial review:
 //   VITE_DATA_STATUS=reviewed npm run build
@@ -150,7 +151,7 @@ function nearness(query: string, text: string): number {
   return Math.max(dice(query, text), sum / typed.length);
 }
 
-type ViewKey = "map" | "cheeses" | "board";
+type ViewKey = "map" | "cheeses" | "board" | "numbers";
 
 // The view is shareable: filters live in the query string, the open record in
 // the hash. Creamery ids are single-hyphen slugs; cheese ids are
@@ -188,6 +189,7 @@ function initialView(): ViewKey {
   if (readHash().includes("--")) return "cheeses";
   const view = initialParam("view");
   if (view === "board") return "board";
+  if (view === "numbers") return "numbers";
   // "catalog" is what the tab says, so a hand-typed link gets there too.
   return view === "cheeses" || view === "catalog" ? "cheeses" : "map";
 }
@@ -371,6 +373,14 @@ export default function App() {
   // view shows and then stays, so the visibility trick keeps its size. A
   // catalog or board arrival never fetches a basemap it does not display.
   const [mapMounted, setMapMounted] = useState(() => view === "map");
+  // The numbers page loads on its first visit, like the map; and a cheese
+  // left open in the catalog closes, since its panel has no place there.
+  const [numbersMounted, setNumbersMounted] = useState(() => view === "numbers");
+  useEffect(() => {
+    if (view !== "numbers") return;
+    setNumbersMounted(true);
+    setSelectedCheeseId(null);
+  }, [view]);
   useEffect(() => {
     if (view === "map") setMapMounted(true);
   }, [view]);
@@ -1070,6 +1080,8 @@ export default function App() {
       params.set("view", "board");
       params.set("bsize", String(board.size));
       if (board.ids.length) params.set("b", board.ids.join(","));
+    } else if (view === "numbers") {
+      params.set("view", "numbers");
     } else {
       if (query) params.set("q", query);
       if (county) params.set("county", county);
@@ -1095,7 +1107,9 @@ export default function App() {
       }
     }, 250);
     document.title =
-      view !== "map" && selectedCheese
+      view === "numbers"
+        ? "By the numbers — The Cheese Census"
+        : view !== "map" && selectedCheese
         ? `${selectedCheese.name} — The Cheese Census`
         : view === "map" && selected
           ? `${selected.name} — The Cheese Census`
@@ -1172,7 +1186,10 @@ export default function App() {
   // On a phone the detail sheet covers the whole frame, so what it covers must
   // leave the tab and swipe order too — aria-modal alone does not do that.
   useEffect(() => {
-    const open = narrow && (view === "map" ? selectedId !== null : selectedCheeseId !== null);
+    const open =
+      narrow &&
+      view !== "numbers" &&
+      (view === "map" ? selectedId !== null : selectedCheeseId !== null);
     const covered = document.querySelectorAll<HTMLElement>(
       ".skip-links, .masthead, .draftbar, .sidebar, .mobile-flip, .cheese-main, .board-scroll, .colophon",
     );
@@ -1544,7 +1561,9 @@ export default function App() {
   // always shares the title line instead of wrapping under it.
   const countLine = !data
     ? "loading…"
-    : view === "cheeses"
+    : view === "numbers"
+      ? `${fmt(activeCheeses.length)}${narrow ? "" : " cheeses counted"}`
+      : view === "cheeses"
       ? `${fmt(cheesesShown.length)} of ${fmt(activeCheeses.length)}${narrow ? "" : " cheeses"}`
       : view === "board"
         ? `${boardCheeses.length} of ${board.size}${narrow ? " picked" : " on the board"}`
@@ -1600,7 +1619,7 @@ export default function App() {
     <div className="app" data-view={view}>
       <div className="skip-links">
         <a className="skip-link" href="#main" onClick={skipTo("#main")}>
-          Skip to the {view === "map" ? "creamery list" : view === "cheeses" ? "cheese catalog" : "cheese board"}
+          Skip to the {view === "map" ? "creamery list" : view === "cheeses" ? "cheese catalog" : view === "numbers" ? "numbers" : "cheese board"}
         </a>
         {/* The map's own controls sit after the whole list in the Tab order;
             this lands on the map itself (arrow keys pan it, + and − zoom).
@@ -1707,6 +1726,18 @@ export default function App() {
           >
             {narrow ? "Board" : "Cheese Board"}
             {board.ids.length > 0 && <span className="tab-count">{board.ids.length}</span>}
+          </a>
+          <a
+            className="mode"
+            href="?view=numbers"
+            aria-current={view === "numbers" ? "page" : undefined}
+            onClick={(e) => {
+              e.preventDefault();
+              transition(() => setView("numbers"));
+            }}
+            aria-label="By the Numbers"
+          >
+            {narrow ? "Numbers" : "By the Numbers"}
           </a>
           {hearts.length > 0 && (
             <button
@@ -2152,13 +2183,47 @@ export default function App() {
           />
           {view === "board" && cheeseDetailNode}
         </div>
+
+        <div className={`numbers-pane${view === "numbers" ? "" : " view-off"}`}>
+          {numbersMounted && data && (
+            <Suspense fallback={null}>
+              <NumbersView
+                creameries={activeCreameries}
+                cheeses={activeCheeses}
+                awards={data.awards}
+                people={data.people}
+                onFamily={(f) => {
+                  clearCheeseFacets();
+                  setMineOnly(false);
+                  setFamily(f);
+                  transition(() => setView("cheeses"));
+                }}
+                onFlavor={(term) => {
+                  searchTerm(term.replace(/_/g, " "));
+                  transition(() => setView("cheeses"));
+                }}
+                onCounty={(name) => {
+                  setCounty(name);
+                  transition(() => setView("map"));
+                }}
+                onCreamery={openCreamery}
+                onOriginals={() => {
+                  clearCheeseFacets();
+                  setMineOnly(false);
+                  setOriginalsOnly(true);
+                  transition(() => setView("cheeses"));
+                }}
+              />
+            </Suspense>
+          )}
+        </div>
       </main>
 
       <footer className="colophon" id="colophon" tabIndex={-1}>
         <span>The Cheese Census — Wausau Pilot &amp; Review · 715-301-5539</span>
         <span className="sources">
           Plant data: Wisconsin DATCP · Consumer listings: Dairy Farmers of Wisconsin ·
-          Awards: Wisconsin Cheese Makers Association · Map: © OpenStreetMap contributors
+          Awards: Wisconsin Cheese Makers Association · Map: © OpenStreetMap contributors · Relief: USGS
         </span>
         <button className="about-link" onClick={openAbout}>
           About this census
@@ -2236,7 +2301,8 @@ export default function App() {
                 </a>{" "}
                 contributors, via Protomaps, served by WPR from a Wisconsin extract
                 with nothing fetched from a third party; state and county lines from
-                the U.S. Census Bureau. Each creamery is pinned at its licensed plant
+                the U.S. Census Bureau; the shaded relief from U.S. Geological
+                Survey elevation, its slopes exaggerated so the ridges read. Each creamery is pinned at its licensed plant
                 (the one nearest its listing when it has several), placed with the
                 Census Bureau&apos;s geocoder.
               </li>

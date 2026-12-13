@@ -56,6 +56,9 @@ scripts/geocode.py         plant geocoder (Census Bureau batch geocoder, public,
 data/geocode/plants.json   every DATCP plant's point (committed): build.py picks each
                            creamery's home plant as the one nearest its listing's point
                            and snaps the pin to it, so the panel describes the pinned place
+scripts/terrain.py         the map's shaded relief: USGS elevation (Terrain Tiles on AWS, zoom 9)
+                           → web/public/map/relief.webp (greyscale, 1 MB) + web/src/relief.json
+                           (its corners); a curation tool, re-run only to change the look
 scripts/counties.py        Wisconsin's 72 county outlines (Census cartographic boundaries,
                            public domain) → web/src/counties.json for the map's county layer
 web/public/map/wisconsin.pmtiles
@@ -516,3 +519,24 @@ name, else longest contained). The two payloads carry different rules:
   logo; probe-verified) identify the company — nominative use, ordinary in
   editorial directories — but are still brand artwork, so they ride the same
   dev-only overlay until the attorney blesses the pattern.
+
+**The December 2026 visual pass** gave the census pictures without a single
+photograph. Every cheese wears a **drawing generated from its record**
+(`web/src/wedge.ts` decides what is drawn, `components/Wedge.tsx` how): form
+from family and rind, body colour from the type's usual make unless the name
+says otherwise ("White Cheddar"), eyes for a Swiss, veins for a blue, one set
+of flecks per add-in, placed by a seed from the cheese id. It is a diagram,
+labelled as one in the panel ("Not a photograph"), and it steps aside for a
+draft photo in dev. Do not let it drift toward depicting a specific product
+(labels, packaging, brand colours) — that is what the permission gate is for.
+The Board Builder draws the picks on a walnut board (`components/BoardArt.tsx`,
+attributes only, so `boardImage.ts` can rasterise the same element into a
+share picture in the browser — nothing uploaded). The panel's **flavor dial**
+(`components/FlavorWheel.tsx`) lays the 22 notes round a ring; beside each
+similar cheese it shows shared, added and missing notes, and says the same in
+words. A fourth view, **By the Numbers** (`?view=numbers`,
+`components/NumbersView.tsx`), is counts only — one square per cheese by
+family, flavor notes, counties, award winners — and every mark opens the
+records behind it. The map gained **shaded relief** under the pins
+(`scripts/terrain.py`), multiplied over the basemap and thinned out with each
+zoom step so it never sits under street names.

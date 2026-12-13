@@ -1,5 +1,6 @@
 import type { Cheese, Creamery, WeeklyTrio } from "../types";
 import { safeHref } from "../data";
+import Wedge from "./Wedge";
 
 /** "This week's three": three cheeses recommended by a local business (the
  *  weekly sponsored slot) or, on an unsold week, by the cheese desk. The two
@@ -63,8 +64,11 @@ export default function TrioCard({
                 onClick={() => onOpen(cheese.id)}
                 data-chid={cheese.id}
               >
-                <span className="trio-name">{cheese.name}</span>
-                {maker && <span className="trio-maker">{maker.name}</span>}
+                <Wedge cheese={cheese} className="trio-wedge" />
+                <span className="trio-text">
+                  <span className="trio-name">{cheese.name}</span>
+                  {maker && <span className="trio-maker">{maker.name}</span>}
+                </span>
               </button>
               {note && (
                 <span className="trio-note">

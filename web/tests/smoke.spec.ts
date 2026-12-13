@@ -213,3 +213,36 @@ test("this week's three opens a cheese and seeds the board", async ({ page }) =>
   // Already on the board, so the builder does not offer the same three again.
   await expect(page.locator(".board-pane .trio")).toHaveCount(0);
 });
+
+test("every cheese is drawn, and a board draws its picks", async ({ page }) => {
+  await page.goto("/cheese-census/?view=cheeses");
+  // The production build carries no photos, so every card wears its drawing.
+  const cards = page.locator(".cheese-grid .cheese-card");
+  await expect(cards.first()).toBeVisible();
+  await expect(cards.first().locator("svg.wedge")).toHaveCount(1);
+
+  const trio = picks[0];
+  test.skip(!trio, "no weekly trio in the data");
+  const ids = trio.picks.map((p) => p.cheese_id);
+  await page.goto(`/cheese-census/?view=board&bsize=5&b=${ids.join(",")}`);
+  const art = page.locator(".board-pane svg.board-art");
+  await expect(art).toBeVisible();
+  // Three picks drawn, two places still marked out.
+  await expect(art.locator("svg")).toHaveCount(3);
+  await expect(art.locator("ellipse[stroke-dasharray]")).toHaveCount(2);
+  await expect(page.getByRole("button", { name: /as a picture/ })).toBeVisible();
+});
+
+test("the numbers page counts the census and opens the records", async ({ page }) => {
+  await page.goto("/cheese-census/?view=numbers");
+  const pane = page.locator(".numbers-pane");
+  await expect(pane.getByRole("heading", { level: 2 })).toContainText("88 creameries");
+  // One square per cheese: the squares add up to the headline count.
+  const total = await pane.locator(".nb-unit-count").allInnerTexts();
+  const sum = total.reduce((n, t) => n + Number(t.replace(/,/g, "")), 0);
+  await expect(pane.locator(".nb-unit-grid rect")).toHaveCount(sum);
+
+  await pane.getByRole("button", { name: /^Blue/ }).click();
+  await expect(page).toHaveURL(/view=cheeses/);
+  await expect(page).toHaveURL(/family=blue/);
+});
