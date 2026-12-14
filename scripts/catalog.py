@@ -102,6 +102,7 @@ def main() -> None:
     table = json.loads((ROOT / "data" / "tagging" / "types.json").read_text(encoding="utf-8"))
     types, aliases, modifiers = table["types"], table["base_aliases"], table["modifiers"]
     ignore = set(table["ignore"])
+    color_words = {k: v for k, v in table["color_words"].items() if not k.startswith("_")}
     brand_words = {k: set(v) for k, v in table.get("brand_words", {}).items()
                    if not k.startswith("_")}
 
@@ -189,6 +190,12 @@ def main() -> None:
             "age_shift": age_shift,
         }, None
 
+    def name_color(display: str) -> str | None:
+        for token in _fold(display).split():
+            if token in color_words:
+                return color_words[token]
+        return None
+
     def build_record(creamery_id: str, display: str, raw: str, derived: dict) -> dict:
         row = types[derived["type_id"]]
         age_index = AGE_ORDER.index(row["age_band"]) + derived["age_shift"]
@@ -209,6 +216,9 @@ def main() -> None:
             "texture": row["texture"],
             "age_band": age_band,
             "rind": row["rind"],
+            # A product name's own colour word wins over the type's usual colour
+            # (a type's own name never does: Marbled Blue-Jack is not Colby-Jack).
+            "color": (name_color(display) if display != row["name"] else None) or row["color"],
             "flavor": flavor,
             "add_ins": add_ins,
             # null means unverified; a name that says "raw milk" is real reporting.

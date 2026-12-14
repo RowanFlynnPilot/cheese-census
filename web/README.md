@@ -432,6 +432,33 @@ overlay.
   Opacity steps down from zoom 9 and is zero from zoom 12. Rebuild with
   `python scripts/terrain.py` from the repo root.
 
+### Colour, the key, the preview card, the trio counts
+
+- **Colour is data.** `wedge.ts` paints from `cheese.color` (six values,
+  `vocab.color`) and never reads the name for it; the panel lists it under
+  Color. Orange, gold and straw deepen with the age band.
+- **More places.** The creamery panel opens its catalog list with a shelf of
+  six drawings (`.shelf`), a featured board without a photo draws itself with
+  `BoardArt`, and each shopping-list row carries its wedge, in print too.
+- **The key** (`components/DrawingKey.tsx`, in About) explains the drawings and
+  the dial. Its examples are the first catalog records that pass each rule, so
+  it cannot show a mark the drawings do not make.
+- **The link-preview card** is `public/og.png` (1200×630), named by absolute
+  URL in `index.html` because preview crawlers do not run the app. Regenerate
+  it against a running production preview: `node scripts/og-card.mjs`. It
+  draws the first featured board and carries no figures, which would go stale.
+- **Trio click counts** (`src/count.ts`) are off unless the build has
+  `VITE_SUPABASE_URL` and `VITE_SUPABASE_ANON_KEY` (the deploy reads the
+  repository variables `SUPABASE_URL` and `SUPABASE_ANON_KEY`). On, the trio
+  card adds one to a daily total when it is half on screen (`seen`), when a
+  pick is opened (`pick`), when its board button is used (`board`) and when a
+  sold week's link is followed (`link`). The request carries the trio id, the
+  event and a cheese id or placement; no cookie, no reader id. About gains a
+  "What the census counts" section from the same switch. The table, the
+  function and the report query are in `supabase/trio_counts.sql`. A sold
+  week's link always carries `utm_source=wausaupilotandreview`,
+  `utm_medium=sponsorship`, `utm_campaign=cheese-census-weekly-three`.
+
 ## Shareable views
 
 The active view lives in the URL, so a story or embed can link straight to it.

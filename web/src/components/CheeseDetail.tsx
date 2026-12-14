@@ -10,6 +10,7 @@ import {
   chipLabel,
   familyLabel,
   flavorClass,
+  COLOR_LABEL,
   labelize,
 } from "../data";
 import DraftPhoto from "./DraftPhoto";
@@ -56,7 +57,7 @@ interface Props {
   logoUrl: string | null;
 }
 
-/** What a similar cheese shares with this one and what it adds, in words —
+/** What a similar cheese shares with this one, adds and goes without, in words —
  *  the dial beside it says the same thing in shape. */
 function notesLine(mine: string[], theirs: string[]): string {
   const shared = theirs.filter((f) => mine.includes(f));
@@ -64,6 +65,8 @@ function notesLine(mine: string[], theirs: string[]): string {
   const parts: string[] = [];
   if (shared.length) parts.push(`shares ${shared.map(labelize).join(", ")}`);
   if (added.length) parts.push(`adds ${added.map(labelize).join(", ")}`);
+  const lacks = mine.filter((f) => !theirs.includes(f));
+  if (lacks.length) parts.push(`without ${lacks.map(labelize).join(", ")}`);
   return parts.join(" · ");
 }
 
@@ -262,6 +265,8 @@ export default function CheeseDetail({
           <dd>{AGE_LABEL[cheese.age_band] ?? cheese.age_band}</dd>
           <dt>Rind</dt>
           <dd>{RIND_LABEL[cheese.rind] ?? cheese.rind}</dd>
+          <dt>Color</dt>
+          <dd>{COLOR_LABEL[cheese.color] ?? cheese.color}</dd>
           <dt>Milk</dt>
           <dd>{milkLine}</dd>
         </dl>

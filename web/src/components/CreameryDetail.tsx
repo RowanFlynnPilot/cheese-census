@@ -12,10 +12,12 @@ import {
 import { currentShareUrl, hasShareSheet, shareLink } from "../share";
 import { mapsHref } from "../maps";
 import LogoMark from "./LogoMark";
+import Wedge from "./Wedge";
 
 // Chips beyond this fold behind the "browse all" link to the catalog view —
 // Carr Valley alone has 50 records.
 const CHIP_LIMIT = 18;
+const SHELF = 6;
 
 interface Props {
   creamery: Creamery;
@@ -234,8 +236,22 @@ export default function CreameryDetail({
       {cheeses.length > 0 && (
         <section>
           <h3>In the cheese catalog ({cheeses.length})</h3>
+          {/* The first few as a shelf of drawings; the rest stay as names. */}
+          <div className="shelf">
+            {cheeses.slice(0, SHELF).map((cheese) => (
+              <button
+                className="shelf-item"
+                key={cheese.id}
+                onClick={() => onOpenCheese(cheese.id)}
+                title={`Open ${cheese.name} in the cheese catalog`}
+              >
+                <Wedge cheese={cheese} className="shelf-wedge" />
+                <span className="shelf-name">{cheese.name}</span>
+              </button>
+            ))}
+          </div>
           <div className="tags">
-            {cheeses.slice(0, CHIP_LIMIT).map((cheese) => (
+            {cheeses.slice(SHELF, CHIP_LIMIT).map((cheese) => (
               <button
                 className="tag product"
                 key={cheese.id}

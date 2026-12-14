@@ -111,6 +111,7 @@ class Cheese(BaseModel):
     texture: str
     age_band: str
     rind: str
+    color: str
     flavor: list[str] = Field(min_length=2, max_length=6)
     add_ins: list[str] = []
     raw_milk: bool | None = None
@@ -149,6 +150,12 @@ class Cheese(BaseModel):
     @classmethod
     def _rind(cls, v: str) -> str:
         _require(v, "rind", "cheese.rind")
+        return v
+
+    @field_validator("color")
+    @classmethod
+    def _color(cls, v: str) -> str:
+        _require(v, "color", "cheese.color")
         return v
 
     @field_validator("flavor")

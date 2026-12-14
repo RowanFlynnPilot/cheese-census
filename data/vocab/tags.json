@@ -3,6 +3,7 @@
   "texture": ["fresh", "soft", "semi_soft", "semi_hard", "hard"],
   "age_band": ["fresh", "young", "medium", "aged", "extra_aged"],
   "rind": ["none", "natural", "bloomy", "washed", "wax"],
+  "color": ["white", "ivory", "straw", "gold", "orange", "marbled"],
   "family": [
     "cheddar", "colby_jack", "alpine", "gouda_edam", "blue", "bloomy",
     "washed_rind", "fresh", "pasta_filata", "italian_hard", "hispanic",

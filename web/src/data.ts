@@ -251,6 +251,15 @@ export const RIND_LABEL: Record<string, string> = {
   wax: "Waxed",
 };
 
+export const COLOR_LABEL: Record<string, string> = {
+  white: "White",
+  ivory: "Ivory",
+  straw: "Straw",
+  gold: "Golden",
+  orange: "Orange",
+  marbled: "Marbled orange and white",
+};
+
 export const MILK_LABEL: Record<string, string> = {
   cow: "Cow",
   goat: "Goat",

@@ -72,6 +72,8 @@ import CheeseBrowse, {
   type CheeseSortKey,
 } from "./components/CheeseBrowse";
 import CheeseDetail from "./components/CheeseDetail";
+import DrawingKey from "./components/DrawingKey";
+import { COUNTING } from "./count";
 import BoardView from "./components/BoardView";
 import { shareBase } from "./share";
 import type { Cheese } from "./types";
@@ -1615,6 +1617,14 @@ export default function App() {
     document.querySelector<HTMLElement>(selector)?.focus({ preventScroll: true });
   };
 
+  // A bar on By the Numbers opens another view; the bar itself is then
+  // hidden, so focus moves to the page's main region rather than to nowhere.
+  const leaveNumbers = (to: ViewKey) => {
+    void transition(() => setView(to)).then(() =>
+      document.getElementById("main")?.focus({ preventScroll: true }),
+    );
+  };
+
   return (
     <div className="app" data-view={view}>
       <div className="skip-links">
@@ -2196,22 +2206,22 @@ export default function App() {
                   clearCheeseFacets();
                   setMineOnly(false);
                   setFamily(f);
-                  transition(() => setView("cheeses"));
+                  leaveNumbers("cheeses");
                 }}
                 onFlavor={(term) => {
                   searchTerm(term.replace(/_/g, " "));
-                  transition(() => setView("cheeses"));
+                  leaveNumbers("cheeses");
                 }}
                 onCounty={(name) => {
                   setCounty(name);
-                  transition(() => setView("map"));
+                  leaveNumbers("map");
                 }}
                 onCreamery={openCreamery}
                 onOriginals={() => {
                   clearCheeseFacets();
                   setMineOnly(false);
                   setOriginalsOnly(true);
-                  transition(() => setView("cheeses"));
+                  leaveNumbers("cheeses");
                 }}
               />
             </Suspense>
@@ -2265,6 +2275,7 @@ export default function App() {
               </a>
               .
             </p>
+            {data && <DrawingKey cheeses={activeCheeses} />}
             <h3>Where the data comes from</h3>
             <ul>
               <li>
@@ -2321,6 +2332,18 @@ export default function App() {
               and reviewed by an editor before they appear. Sponsor messages in the
               builder are always labeled as sponsored.
             </p>
+            {COUNTING && (
+              <>
+                <h3>What the census counts</h3>
+                <p>
+                  One thing: how many times &ldquo;This week&rsquo;s three&rdquo; is seen,
+                  and how many times one of its cheeses, its board button or its
+                  sponsor&apos;s link is tapped. Each tap adds one to that day&apos;s
+                  total. Nothing about you or your browser is kept with it, and your
+                  ♥ list and your board are never part of it.
+                </p>
+              </>
+            )}
             <h3>What &ldquo;licensed to make&rdquo; means</h3>
             <p>
               The cheese types on a company&apos;s plant licences — a census of what

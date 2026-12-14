@@ -80,7 +80,9 @@ export async function boardImage(svg: SVGSVGElement, lines: BoardLine[]): Promis
     ctx.font = "600 34px Fraunces, Georgia, serif";
     ctx.fillText(String(i + 1), PAD, y);
     ctx.fillStyle = "#1d2321";
-    const name = fit(ctx, line.name, 560);
+    // The name comes first: it gets the row, less a floor kept for the maker.
+    const room = W - PAD - (PAD + 52);
+    const name = fit(ctx, line.name, room - 242);
     ctx.fillText(name, PAD + 52, y);
     const x = PAD + 52 + ctx.measureText(name).width + 22;
     ctx.fillStyle = "#5b6663";

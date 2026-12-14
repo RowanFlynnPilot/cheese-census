@@ -3655,7 +3655,8 @@ main.viewport {
   }
 
   .sim-fill,
-  .meter-fill {
+  .meter-fill,
+  .nb-bar-fill {
     background: CanvasText;
   }
 
@@ -4703,9 +4704,8 @@ main.viewport {
 }
 
 .nb-bar-label {
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
+  overflow-wrap: anywhere;
+  line-height: 1.2;
 }
 
 .nb-bar-track {
@@ -4762,4 +4762,88 @@ main.viewport {
     min-height: 2.75rem;
     grid-template-columns: 7.5rem minmax(0, 1fr) 2.4rem;
   }
+}
+
+/* A creamery's first few cheeses as a shelf of drawings. */
+.shelf {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.4rem;
+  margin-bottom: 0.6rem;
+}
+
+.shelf-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.15rem;
+  min-height: 2.75rem;
+  border: 1px solid var(--rule);
+  border-radius: 6px;
+  background: #fff;
+  padding: 0.4rem 0.35rem 0.45rem;
+  font: inherit;
+  color: var(--ink);
+  cursor: pointer;
+}
+
+.shelf-wedge {
+  width: 4.2rem;
+  height: auto;
+}
+
+.shelf-name {
+  font-size: 0.8rem;
+  font-weight: 600;
+  line-height: 1.25;
+  text-align: center;
+  overflow-wrap: anywhere;
+}
+
+@media (hover: hover) {
+  .shelf-item:hover {
+    border-color: var(--teal);
+    box-shadow: var(--shadow);
+  }
+}
+
+/* The shopping list carries each cheese's drawing, in print too. */
+.sh-wedge {
+  width: 2.5rem;
+  height: auto;
+  align-self: center;
+}
+
+/* A featured board without a reader's photo draws itself. */
+.featured-card .board-art {
+  margin: 0 0 0.2rem;
+}
+
+/* The key to the drawings and the dial, in About. */
+.key-list {
+  list-style: none;
+  margin: 0.4rem 0 1rem;
+  padding: 0;
+}
+
+.key-list li {
+  display: flex;
+  align-items: center;
+  gap: 0.8rem;
+  padding: 0.35rem 0;
+}
+
+.key-wedge {
+  width: 4.4rem;
+  height: auto;
+}
+
+.key-dial {
+  width: 3.6rem;
+  height: 3.6rem;
+  margin: 0 0.4rem;
+}
+
+.key-eg {
+  color: var(--ink-soft);
 }

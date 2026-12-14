@@ -1,3 +1,4 @@
+import { sponsorHref } from "./count";
 import { describe, expect, it } from "vitest";
 import type { Award, Cheese, Creamery, WeeklyTrio } from "./types";
 import {
@@ -23,6 +24,7 @@ function cheese(partial: Partial<Cheese> & { id: string; creamery_id: string }):
     texture: "semi_hard",
     age_band: "medium",
     rind: "none",
+    color: "orange",
     flavor: ["sharp", "buttery"],
     add_ins: [],
     raw_milk: null,
@@ -312,6 +314,7 @@ describe("wedgeSpec: the drawing is a function of the record", () => {
     texture: "semi_hard",
     age_band: "medium",
     rind: "none",
+    color: "orange",
     flavor: ["sharp", "tangy"],
     add_ins: [] as string[],
     raw_milk: null,
@@ -327,9 +330,11 @@ describe("wedgeSpec: the drawing is a function of the record", () => {
     expect(wedgeSpec(base)).toEqual(wedgeSpec({ ...base }));
   });
 
-  it("takes colour from the name only when the name states it", () => {
+  it("takes colour from the record's field, never from the name", () => {
     const orange = wedgeSpec(base).paste;
-    expect(wedgeSpec({ ...base, name: "White Cheddar" }).paste).not.toBe(orange);
+    expect(wedgeSpec({ ...base, name: "White Cheddar" }).paste).toBe(orange);
+    expect(wedgeSpec({ ...base, color: "ivory" }).paste).not.toBe(orange);
+    expect(wedgeSpec({ ...base, color: "marbled" }).marble).not.toBeNull();
   });
 
   it("draws a fleck set for every add-in and none without", () => {
@@ -343,5 +348,15 @@ describe("wedgeSpec: the drawing is a function of the record", () => {
     expect(wedgeSpec({ ...base, family: "gouda_edam", rind: "wax" }).form).toBe("wedge");
     expect(wedgeSpec({ ...base, family: "curds", name: "Cheese Curds" }).form).toBe("curds");
     expect(wedgeSpec({ ...base, family: "blue", rind: "natural" }).veins).toBe(true);
+  });
+});
+
+describe("sponsorHref", () => {
+  it("tags the business's link and keeps what it already had", () => {
+    const tagged = new URL(sponsorHref("https://example.com/shop?ref=wpr#cheese"));
+    expect(tagged.searchParams.get("ref")).toBe("wpr");
+    expect(tagged.searchParams.get("utm_source")).toBe("wausaupilotandreview");
+    expect(tagged.searchParams.get("utm_campaign")).toBe("cheese-census-weekly-three");
+    expect(tagged.hash).toBe("#cheese");
   });
 });

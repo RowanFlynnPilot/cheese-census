@@ -69,8 +69,13 @@ jobs:
         working-directory: web
       - run: npm test
         working-directory: web
+      # The trio click counter (web/src/count.ts) is on only when both
+      # repository variables are set; unset, the build sends nothing anywhere.
       - run: npm run build
         working-directory: web
+        env:
+          VITE_SUPABASE_URL: ${{ vars.SUPABASE_URL }}
+          VITE_SUPABASE_ANON_KEY: ${{ vars.SUPABASE_ANON_KEY }}
 
       - name: Cache Playwright's Chromium
         uses: actions/cache@v4

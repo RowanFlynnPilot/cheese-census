@@ -96,6 +96,8 @@ data/picks.json            "This week's three" (hand-edited): three cheeses pick
                            sold weeks); date-windowed, validated, exported to
                            build/picks.json; rendered in the catalog band and the
                            Board Builder, a sold week always in the sponsored style
+supabase/trio_counts.sql   the trio click counter's table and function (run once in the
+                           Supabase SQL editor); daily totals only, see web/src/count.ts
 queue/report.json          generated review reports (non-fatal work: coverage, unmatched awards)
 queue/proposed_*.json      merge()'s review proposals — classifications and fuzzy
                            crosswalk candidates; written every run, before the build's
@@ -540,3 +542,20 @@ family, flavor notes, counties, award winners — and every mark opens the
 records behind it. The map gained **shaded relief** under the pins
 (`scripts/terrain.py`), multiplied over the basemap and thinned out with each
 zoom step so it never sits under street names.
+
+**The follow-up to the visual pass** made body colour a field: `color`
+(`vocab.color`: white, ivory, straw, gold, orange, marbled) sits on every type
+row in `data/tagging/types.json`, and a colour word in a product's own name
+overrides it (`color_words`: a White Cheddar is ivory). The drawings read the
+field and nothing else; cheddar and colby default to orange, the Wisconsin
+convention, so correct a row or one cheese in `data/overrides/cheeses.json`
+where a maker's is white. The drawings also went to the creamery panel (a
+shelf of the first six), the featured boards (a board with no reader photo
+draws itself) and the printed shopping list; About carries a key to the
+drawings and the dial (`components/DrawingKey.tsx`, examples picked by rule
+from the catalog). `web/public/og.png` is the link-preview card, regenerated
+by hand with `web/scripts/og-card.mjs`. **Trio click counts**
+(`web/src/count.ts`, `supabase/trio_counts.sql`) are built and OFF: they turn
+on only when the repository variables `SUPABASE_URL` and `SUPABASE_ANON_KEY`
+are set, keep daily totals and nothing about the reader, and About discloses
+them from the same switch. A sold week's link carries UTM tags either way.

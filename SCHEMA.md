@@ -74,6 +74,7 @@ The working dataset also carries `classification: creamery | commodity | process
 | `texture` | enum | Ordinal, from `vocab.texture` |
 | `age_band` | enum | Ordinal, from `vocab.age_band` |
 | `rind` | enum | From `vocab.rind` |
+| `color` | enum | From `vocab.color`: the usual colour of the cheese's body, from its type row in the tagging table, or from a colour word in its own name ("White Cheddar" is `ivory`). The reader layer's drawings use it; similarity does not |
 | `flavor` | enum[] | 2–6 tags from `vocab.flavor` — enforced range, this powers similarity |
 | `add_ins` | enum[] | From `vocab.add_ins`; empty array = plain cheese |
 | `raw_milk` | bool \| null | `null` = unverified (the one permitted null-as-unknown; it's real reporting value but often unknowable from scraping) |
@@ -155,6 +156,8 @@ Every enum in the schema lives here. An unknown value anywhere in the data is a 
 **age_band** (ordinal) — `fresh` → `young` (<3 mo) → `medium` (3–9 mo) → `aged` (9 mo–2 yr) → `extra_aged` (2 yr+)
 
 **rind** — `none`, `natural`, `bloomy`, `washed`, `wax`
+
+**color** — `white`, `ivory`, `straw`, `gold`, `orange`, `marbled`
 
 **family** (starting set, expected to get edited in review):
 `cheddar`, `colby_jack`, `alpine`, `gouda_edam`, `blue`, `bloomy`, `washed_rind`, `fresh`, `pasta_filata`, `italian_hard`, `hispanic`, `brined`, `semi_soft_table` (brick, muenster, havarti, butterkäse), `curds`, `spreads_processed`, `other`

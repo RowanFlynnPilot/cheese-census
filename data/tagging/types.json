@@ -19,7 +19,8 @@
     "A product name that leaves any token unaccounted for produces NO record —",
     "it lands in queue/review_cheeses.json as an unparsed product instead.",
     "'pepper' -> jalapeno is the pepper-jack convention; cracked/black pepper",
-    "-> peppercorn. Veto any of this by editing the row."
+    "-> peppercorn. Veto any of this by editing the row.",
+    "Each type row carries color, the usual colour of the cheese's body (vocab.color); the reader layer's drawings use it. Orange is the Wisconsin convention for cheddar and colby; correct a row, or one cheese in data/overrides/cheeses.json, where a maker's is white."
   ],
   "brand_words": {
     "_about": "Per-creamery brand-line words that carry no tag information when they appear in that creamery's own product names. The parser also ignores every word of the owning creamery's name and trade names automatically.",
@@ -643,6 +644,14 @@
       ]
     }
   },
+  "color_words": {
+    "_about": "Words in a product's own name that state the colour of its body and so override the type row's color: a White Cheddar is ivory, a Yellow Cheddar is orange. They stay in the ignore list too: a colour word never makes a product a separate record.",
+    "white": "ivory",
+    "yellow": "orange",
+    "orange": "orange",
+    "marble": "marbled",
+    "marbled": "marbled"
+  },
   "ignore": [
     "cheese",
     "wheel",
@@ -795,6 +804,7 @@
       "texture": "soft",
       "age_band": "young",
       "rind": "none",
+      "color": "white",
       "flavor": [
         "salty",
         "milky",
@@ -811,6 +821,7 @@
       "texture": "hard",
       "age_band": "aged",
       "rind": "none",
+      "color": "white",
       "flavor": [
         "salty",
         "peppery",
@@ -827,6 +838,7 @@
       "texture": "semi_soft",
       "age_band": "fresh",
       "rind": "none",
+      "color": "ivory",
       "flavor": [
         "mild",
         "milky",
@@ -843,6 +855,7 @@
       "texture": "hard",
       "age_band": "medium",
       "rind": "natural",
+      "color": "straw",
       "flavor": [
         "sharp",
         "fruity",
@@ -859,6 +872,7 @@
       "texture": "semi_hard",
       "age_band": "young",
       "rind": "none",
+      "color": "straw",
       "flavor": [
         "buttery",
         "nutty",
@@ -876,6 +890,7 @@
       "texture": "semi_soft",
       "age_band": "medium",
       "rind": "natural",
+      "color": "ivory",
       "flavor": [
         "funky",
         "salty",
@@ -893,6 +908,7 @@
       "texture": "semi_soft",
       "age_band": "young",
       "rind": "washed",
+      "color": "straw",
       "flavor": [
         "earthy",
         "buttery",
@@ -910,6 +926,7 @@
       "texture": "semi_soft",
       "age_band": "young",
       "rind": "none",
+      "color": "straw",
       "flavor": [
         "buttery",
         "milky",
@@ -926,6 +943,7 @@
       "texture": "soft",
       "age_band": "young",
       "rind": "bloomy",
+      "color": "straw",
       "flavor": [
         "creamy",
         "earthy",
@@ -942,6 +960,7 @@
       "texture": "semi_hard",
       "age_band": "medium",
       "rind": "none",
+      "color": "orange",
       "flavor": [
         "buttery",
         "sharp",
@@ -958,6 +977,7 @@
       "texture": "semi_soft",
       "age_band": "young",
       "rind": "none",
+      "color": "straw",
       "flavor": [
         "mild",
         "milky",
@@ -974,6 +994,7 @@
       "texture": "soft",
       "age_band": "fresh",
       "rind": "none",
+      "color": "orange",
       "flavor": [
         "creamy",
         "salty",
@@ -990,6 +1011,7 @@
       "texture": "semi_soft",
       "age_band": "young",
       "rind": "none",
+      "color": "orange",
       "flavor": [
         "mild",
         "milky",
@@ -1007,6 +1029,7 @@
       "texture": "semi_soft",
       "age_band": "young",
       "rind": "none",
+      "color": "marbled",
       "flavor": [
         "mild",
         "milky",
@@ -1024,6 +1047,7 @@
       "texture": "soft",
       "age_band": "fresh",
       "rind": "none",
+      "color": "orange",
       "flavor": [
         "sharp",
         "tangy",
@@ -1041,6 +1065,7 @@
       "texture": "hard",
       "age_band": "aged",
       "rind": "none",
+      "color": "white",
       "flavor": [
         "salty",
         "savory",
@@ -1057,6 +1082,7 @@
       "texture": "soft",
       "age_band": "fresh",
       "rind": "none",
+      "color": "white",
       "flavor": [
         "creamy",
         "milky",
@@ -1073,6 +1099,7 @@
       "texture": "semi_hard",
       "age_band": "young",
       "rind": "wax",
+      "color": "gold",
       "flavor": [
         "nutty",
         "mild",
@@ -1089,6 +1116,7 @@
       "texture": "semi_soft",
       "age_band": "young",
       "rind": "none",
+      "color": "ivory",
       "flavor": [
         "mild",
         "milky",
@@ -1105,6 +1133,7 @@
       "texture": "soft",
       "age_band": "young",
       "rind": "none",
+      "color": "white",
       "flavor": [
         "briny",
         "tangy",
@@ -1121,6 +1150,7 @@
       "texture": "semi_soft",
       "age_band": "young",
       "rind": "none",
+      "color": "straw",
       "flavor": [
         "buttery",
         "earthy",
@@ -1137,6 +1167,7 @@
       "texture": "semi_soft",
       "age_band": "medium",
       "rind": "natural",
+      "color": "ivory",
       "flavor": [
         "funky",
         "creamy",
@@ -1154,6 +1185,7 @@
       "texture": "semi_hard",
       "age_band": "medium",
       "rind": "wax",
+      "color": "gold",
       "flavor": [
         "nutty",
         "sweet",
@@ -1170,6 +1202,7 @@
       "texture": "semi_hard",
       "age_band": "aged",
       "rind": "natural",
+      "color": "straw",
       "flavor": [
         "nutty",
         "earthy",
@@ -1186,6 +1219,7 @@
       "texture": "semi_soft",
       "age_band": "young",
       "rind": "none",
+      "color": "straw",
       "flavor": [
         "buttery",
         "creamy",
@@ -1202,6 +1236,7 @@
       "texture": "semi_soft",
       "age_band": "young",
       "rind": "none",
+      "color": "straw",
       "flavor": [
         "buttery",
         "milky",
@@ -1218,6 +1253,7 @@
       "texture": "semi_hard",
       "age_band": "medium",
       "rind": "none",
+      "color": "ivory",
       "flavor": [
         "salty",
         "tangy",
@@ -1234,6 +1270,7 @@
       "texture": "semi_soft",
       "age_band": "medium",
       "rind": "washed",
+      "color": "straw",
       "flavor": [
         "pungent",
         "funky",
@@ -1250,6 +1287,7 @@
       "texture": "soft",
       "age_band": "fresh",
       "rind": "none",
+      "color": "white",
       "flavor": [
         "creamy",
         "sweet",
@@ -1266,6 +1304,7 @@
       "texture": "semi_soft",
       "age_band": "young",
       "rind": "none",
+      "color": "ivory",
       "flavor": [
         "mild",
         "milky",
@@ -1282,6 +1321,7 @@
       "texture": "semi_soft",
       "age_band": "fresh",
       "rind": "none",
+      "color": "ivory",
       "flavor": [
         "milky",
         "mild",
@@ -1298,6 +1338,7 @@
       "texture": "semi_soft",
       "age_band": "young",
       "rind": "none",
+      "color": "straw",
       "flavor": [
         "mild",
         "milky",
@@ -1314,6 +1355,7 @@
       "texture": "soft",
       "age_band": "fresh",
       "rind": "none",
+      "color": "white",
       "flavor": [
         "creamy",
         "milky",
@@ -1330,6 +1372,7 @@
       "texture": "soft",
       "age_band": "fresh",
       "rind": "none",
+      "color": "white",
       "flavor": [
         "milky",
         "mild",
@@ -1346,6 +1389,7 @@
       "texture": "hard",
       "age_band": "aged",
       "rind": "natural",
+      "color": "straw",
       "flavor": [
         "nutty",
         "fruity",
@@ -1363,6 +1407,7 @@
       "texture": "semi_soft",
       "age_band": "fresh",
       "rind": "none",
+      "color": "orange",
       "flavor": [
         "mild",
         "creamy",
@@ -1379,6 +1424,7 @@
       "texture": "semi_soft",
       "age_band": "fresh",
       "rind": "none",
+      "color": "orange",
       "flavor": [
         "mild",
         "creamy",
@@ -1395,6 +1441,7 @@
       "texture": "soft",
       "age_band": "fresh",
       "rind": "none",
+      "color": "orange",
       "flavor": [
         "creamy",
         "salty",
@@ -1411,6 +1458,7 @@
       "texture": "hard",
       "age_band": "medium",
       "rind": "natural",
+      "color": "straw",
       "flavor": [
         "sharp",
         "salty",
@@ -1429,6 +1477,7 @@
       "texture": "semi_soft",
       "age_band": "fresh",
       "rind": "none",
+      "color": "ivory",
       "flavor": [
         "mild",
         "milky",
@@ -1445,6 +1494,7 @@
       "texture": "semi_hard",
       "age_band": "medium",
       "rind": "none",
+      "color": "straw",
       "flavor": [
         "buttery",
         "sharp",
@@ -1461,6 +1511,7 @@
       "texture": "soft",
       "age_band": "fresh",
       "rind": "none",
+      "color": "white",
       "flavor": [
         "milky",
         "mild",
@@ -1477,6 +1528,7 @@
       "texture": "semi_soft",
       "age_band": "fresh",
       "rind": "none",
+      "color": "white",
       "flavor": [
         "salty",
         "milky",
@@ -1493,6 +1545,7 @@
       "texture": "soft",
       "age_band": "fresh",
       "rind": "none",
+      "color": "white",
       "flavor": [
         "milky",
         "salty",
@@ -1509,6 +1562,7 @@
       "texture": "semi_soft",
       "age_band": "young",
       "rind": "none",
+      "color": "ivory",
       "flavor": [
         "buttery",
         "creamy",
@@ -1525,6 +1579,7 @@
       "texture": "hard",
       "age_band": "aged",
       "rind": "none",
+      "color": "white",
       "flavor": [
         "salty",
         "savory",
@@ -1541,6 +1596,7 @@
       "texture": "soft",
       "age_band": "fresh",
       "rind": "none",
+      "color": "white",
       "flavor": [
         "milky",
         "sweet",
@@ -1557,6 +1613,7 @@
       "texture": "hard",
       "age_band": "aged",
       "rind": "natural",
+      "color": "straw",
       "flavor": [
         "sharp",
         "salty",
@@ -1573,6 +1630,7 @@
       "texture": "semi_soft",
       "age_band": "fresh",
       "rind": "none",
+      "color": "ivory",
       "flavor": [
         "mild",
         "milky",
@@ -1589,6 +1647,7 @@
       "texture": "semi_hard",
       "age_band": "medium",
       "rind": "none",
+      "color": "straw",
       "flavor": [
         "nutty",
         "sweet",
@@ -1605,6 +1664,7 @@
       "texture": "hard",
       "age_band": "medium",
       "rind": "natural",
+      "color": "straw",
       "flavor": [
         "nutty",
         "fruity",
@@ -1621,6 +1681,7 @@
       "texture": "semi_hard",
       "age_band": "medium",
       "rind": "washed",
+      "color": "straw",
       "flavor": [
         "savory",
         "earthy",
@@ -1637,6 +1698,7 @@
       "texture": "soft",
       "age_band": "fresh",
       "rind": "none",
+      "color": "white",
       "flavor": [
         "tangy",
         "creamy",
@@ -1653,6 +1715,7 @@
       "texture": "semi_hard",
       "age_band": "medium",
       "rind": "natural",
+      "color": "orange",
       "flavor": [
         "buttery",
         "nutty",
@@ -1669,6 +1732,7 @@
       "texture": "hard",
       "age_band": "aged",
       "rind": "natural",
+      "color": "straw",
       "flavor": [
         "nutty",
         "sharp",
@@ -1686,6 +1750,7 @@
       "texture": "semi_soft",
       "age_band": "young",
       "rind": "none",
+      "color": "straw",
       "flavor": [
         "buttery",
         "toasty",
@@ -1703,6 +1768,7 @@
       "texture": "soft",
       "age_band": "fresh",
       "rind": "none",
+      "color": "white",
       "flavor": [
         "milky",
         "creamy",
@@ -1719,6 +1785,7 @@
       "texture": "hard",
       "age_band": "extra_aged",
       "rind": "natural",
+      "color": "straw",
       "flavor": [
         "nutty",
         "sharp",
@@ -1736,6 +1803,7 @@
       "texture": "semi_soft",
       "age_band": "medium",
       "rind": "washed",
+      "color": "straw",
       "flavor": [
         "earthy",
         "pungent",
@@ -1752,6 +1820,7 @@
       "texture": "semi_soft",
       "age_band": "medium",
       "rind": "washed",
+      "color": "straw",
       "flavor": [
         "pungent",
         "earthy",
@@ -1768,6 +1837,7 @@
       "texture": "soft",
       "age_band": "fresh",
       "rind": "none",
+      "color": "white",
       "flavor": [
         "creamy",
         "buttery",
@@ -1784,6 +1854,7 @@
       "texture": "semi_hard",
       "age_band": "medium",
       "rind": "natural",
+      "color": "straw",
       "flavor": [
         "nutty",
         "tangy",
@@ -1800,6 +1871,7 @@
       "texture": "semi_soft",
       "age_band": "medium",
       "rind": "natural",
+      "color": "ivory",
       "flavor": [
         "funky",
         "salty",
@@ -1816,6 +1888,7 @@
       "texture": "semi_hard",
       "age_band": "medium",
       "rind": "none",
+      "color": "ivory",
       "flavor": [
         "buttery",
         "milky",
@@ -1832,6 +1905,7 @@
       "texture": "semi_hard",
       "age_band": "young",
       "rind": "none",
+      "color": "straw",
       "flavor": [
         "nutty",
         "sweet",
@@ -1848,6 +1922,7 @@
       "texture": "semi_soft",
       "age_band": "medium",
       "rind": "none",
+      "color": "white",
       "flavor": [
         "salty",
         "milky",
@@ -1864,6 +1939,7 @@
       "texture": "semi_soft",
       "age_band": "fresh",
       "rind": "none",
+      "color": "white",
       "flavor": [
         "salty",
         "milky",
@@ -1880,6 +1956,7 @@
       "texture": "semi_soft",
       "age_band": "fresh",
       "rind": "none",
+      "color": "ivory",
       "flavor": [
         "milky",
         "creamy",
@@ -1896,6 +1973,7 @@
       "texture": "semi_hard",
       "age_band": "medium",
       "rind": "none",
+      "color": "white",
       "flavor": [
         "salty",
         "peppery",
@@ -1912,6 +1990,7 @@
       "texture": "hard",
       "age_band": "aged",
       "rind": "natural",
+      "color": "white",
       "flavor": [
         "nutty",
         "salty",
@@ -1928,6 +2007,7 @@
       "texture": "fresh",
       "age_band": "fresh",
       "rind": "none",
+      "color": "gold",
       "flavor": [
         "milky",
         "salty",
@@ -1944,6 +2024,7 @@
       "texture": "soft",
       "age_band": "fresh",
       "rind": "none",
+      "color": "white",
       "flavor": [
         "creamy",
         "milky",
@@ -1960,6 +2041,7 @@
       "texture": "soft",
       "age_band": "fresh",
       "rind": "none",
+      "color": "white",
       "flavor": [
         "creamy",
         "tangy",
@@ -1976,6 +2058,7 @@
       "texture": "hard",
       "age_band": "aged",
       "rind": "none",
+      "color": "straw",
       "flavor": [
         "fruity",
         "nutty",
@@ -1994,6 +2077,7 @@
       "texture": "hard",
       "age_band": "medium",
       "rind": "natural",
+      "color": "straw",
       "flavor": [
         "nutty",
         "fruity",
@@ -2010,6 +2094,7 @@
       "texture": "semi_hard",
       "age_band": "medium",
       "rind": "natural",
+      "color": "straw",
       "flavor": [
         "nutty",
         "tangy",
@@ -2026,6 +2111,7 @@
       "texture": "semi_hard",
       "age_band": "medium",
       "rind": "natural",
+      "color": "straw",
       "flavor": [
         "nutty",
         "tangy",
@@ -2042,6 +2128,7 @@
       "texture": "semi_hard",
       "age_band": "medium",
       "rind": "natural",
+      "color": "straw",
       "flavor": [
         "nutty",
         "tangy",
@@ -2058,6 +2145,7 @@
       "texture": "semi_hard",
       "age_band": "medium",
       "rind": "natural",
+      "color": "straw",
       "flavor": [
         "nutty",
         "tangy",
@@ -2074,6 +2162,7 @@
       "texture": "semi_soft",
       "age_band": "young",
       "rind": "none",
+      "color": "straw",
       "flavor": [
         "mild",
         "buttery",
@@ -2090,6 +2179,7 @@
       "texture": "semi_hard",
       "age_band": "medium",
       "rind": "natural",
+      "color": "orange",
       "flavor": [
         "tangy",
         "salty",
@@ -2106,6 +2196,7 @@
       "texture": "semi_soft",
       "age_band": "young",
       "rind": "none",
+      "color": "straw",
       "flavor": [
         "tangy",
         "milky",
@@ -2122,6 +2213,7 @@
       "texture": "semi_hard",
       "age_band": "young",
       "rind": "natural",
+      "color": "straw",
       "flavor": [
         "tangy",
         "milky",
@@ -2138,6 +2230,7 @@
       "texture": "hard",
       "age_band": "aged",
       "rind": "natural",
+      "color": "straw",
       "flavor": [
         "nutty",
         "fruity",
@@ -2154,6 +2247,7 @@
       "texture": "semi_hard",
       "age_band": "aged",
       "rind": "natural",
+      "color": "ivory",
       "flavor": [
         "sharp",
         "funky",
@@ -2170,6 +2264,7 @@
       "texture": "semi_hard",
       "age_band": "medium",
       "rind": "none",
+      "color": "orange",
       "flavor": [
         "sharp",
         "tangy",
@@ -2186,6 +2281,7 @@
       "texture": "semi_hard",
       "age_band": "aged",
       "rind": "natural",
+      "color": "straw",
       "flavor": [
         "nutty",
         "earthy",
@@ -2203,6 +2299,7 @@
       "texture": "soft",
       "age_band": "fresh",
       "rind": "none",
+      "color": "white",
       "flavor": [
         "tangy",
         "creamy",
@@ -2219,6 +2316,7 @@
       "texture": "semi_soft",
       "age_band": "young",
       "rind": "none",
+      "color": "ivory",
       "flavor": [
         "mild",
         "funky",
@@ -2235,6 +2333,7 @@
       "texture": "semi_soft",
       "age_band": "young",
       "rind": "none",
+      "color": "marbled",
       "flavor": [
         "mild",
         "nutty",
@@ -2251,6 +2350,7 @@
       "texture": "semi_soft",
       "age_band": "young",
       "rind": "wax",
+      "color": "gold",
       "flavor": [
         "buttery",
         "milky",
@@ -2267,6 +2367,7 @@
       "texture": "soft",
       "age_band": "fresh",
       "rind": "none",
+      "color": "orange",
       "flavor": [
         "creamy",
         "tangy",
@@ -2283,6 +2384,7 @@
       "texture": "hard",
       "age_band": "medium",
       "rind": "none",
+      "color": "straw",
       "flavor": [
         "fruity",
         "sweet",
@@ -2300,6 +2402,7 @@
       "texture": "semi_hard",
       "age_band": "aged",
       "rind": "washed",
+      "color": "straw",
       "flavor": [
         "nutty",
         "savory",
@@ -2316,6 +2419,7 @@
       "texture": "semi_hard",
       "age_band": "medium",
       "rind": "washed",
+      "color": "straw",
       "flavor": [
         "nutty",
         "fruity",
@@ -2332,6 +2436,7 @@
       "texture": "semi_hard",
       "age_band": "aged",
       "rind": "natural",
+      "color": "straw",
       "flavor": [
         "nutty",
         "earthy",
@@ -2348,6 +2453,7 @@
       "texture": "semi_hard",
       "age_band": "medium",
       "rind": "none",
+      "color": "straw",
       "flavor": [
         "tangy",
         "nutty",
@@ -2364,6 +2470,7 @@
       "texture": "hard",
       "age_band": "aged",
       "rind": "none",
+      "color": "orange",
       "flavor": [
         "sharp",
         "crystalline",
@@ -2381,6 +2488,7 @@
       "texture": "semi_soft",
       "age_band": "medium",
       "rind": "natural",
+      "color": "ivory",
       "flavor": [
         "funky",
         "salty",
@@ -2397,6 +2505,7 @@
       "texture": "semi_hard",
       "age_band": "medium",
       "rind": "natural",
+      "color": "straw",
       "flavor": [
         "fruity",
         "nutty",
@@ -2413,6 +2522,7 @@
       "texture": "semi_soft",
       "age_band": "young",
       "rind": "none",
+      "color": "white",
       "flavor": [
         "salty",
         "milky",
@@ -2429,6 +2539,7 @@
       "texture": "hard",
       "age_band": "aged",
       "rind": "natural",
+      "color": "white",
       "flavor": [
         "salty",
         "savory",
@@ -2445,6 +2556,7 @@
       "texture": "semi_hard",
       "age_band": "medium",
       "rind": "natural",
+      "color": "straw",
       "flavor": [
         "nutty",
         "grassy",
@@ -2461,6 +2573,7 @@
       "texture": "semi_hard",
       "age_band": "medium",
       "rind": "natural",
+      "color": "straw",
       "flavor": [
         "earthy",
         "sharp",
@@ -2477,6 +2590,7 @@
       "texture": "hard",
       "age_band": "aged",
       "rind": "none",
+      "color": "straw",
       "flavor": [
         "fruity",
         "nutty",
@@ -2493,6 +2607,7 @@
       "texture": "semi_hard",
       "age_band": "medium",
       "rind": "washed",
+      "color": "straw",
       "flavor": [
         "savory",
         "nutty",
@@ -2509,6 +2624,7 @@
       "texture": "soft",
       "age_band": "fresh",
       "rind": "none",
+      "color": "white",
       "flavor": [
         "tangy",
         "milky",
@@ -2525,6 +2641,7 @@
       "texture": "semi_hard",
       "age_band": "medium",
       "rind": "wax",
+      "color": "gold",
       "flavor": [
         "nutty",
         "sweet",
@@ -2543,6 +2660,7 @@
       "texture": "semi_hard",
       "age_band": "young",
       "rind": "none",
+      "color": "orange",
       "flavor": [
         "mild",
         "milky",
@@ -2559,6 +2677,7 @@
       "texture": "semi_hard",
       "age_band": "medium",
       "rind": "none",
+      "color": "straw",
       "flavor": [
         "tangy",
         "nutty",
@@ -2575,6 +2694,7 @@
       "texture": "semi_hard",
       "age_band": "aged",
       "rind": "natural",
+      "color": "ivory",
       "flavor": [
         "sharp",
         "funky",
@@ -2592,6 +2712,7 @@
       "texture": "hard",
       "age_band": "aged",
       "rind": "none",
+      "color": "straw",
       "flavor": [
         "nutty",
         "sharp",
@@ -2608,6 +2729,7 @@
       "texture": "hard",
       "age_band": "aged",
       "rind": "none",
+      "color": "white",
       "flavor": [
         "salty",
         "savory",
@@ -2624,6 +2746,7 @@
       "texture": "hard",
       "age_band": "aged",
       "rind": "none",
+      "color": "white",
       "flavor": [
         "salty",
         "savory",

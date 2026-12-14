@@ -299,6 +299,7 @@ export default function CheeseBrowse({
               )
             }
             useLabel="Start a board with these"
+            placement="catalog"
           />
         )}
         {highlights.map(({ highlight, cheese }) => (

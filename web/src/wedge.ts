@@ -2,9 +2,8 @@ import type { Cheese } from "./types";
 
 /** The drawing on every cheese is a diagram of its census record, not a
  *  likeness of the product: the form follows the family and rind, the colour
- *  follows the type's usual make unless the name says otherwise ("White
- *  Cheddar"), and every mark inside it is a field — eyes for a Swiss, veins
- *  for a blue, flecks for each add-in. This file decides WHAT is drawn, as a
+ *  is the record's own `color` field, and every mark inside it is a field:
+ *  eyes for a Swiss, veins for a blue, flecks for each add-in. This file decides WHAT is drawn, as a
  *  pure function of the record (so it is testable and two renders of one
  *  cheese always agree); components/Wedge.tsx decides how it looks. */
 
@@ -52,7 +51,7 @@ const IVORY = "#f5edd4";
 const WHITE = "#faf6ea";
 const ORANGE = "#f0a640";
 
-const CHEDDAR_BY_AGE: Record<string, string> = {
+const ORANGE_BY_AGE: Record<string, string> = {
   fresh: "#f3ad46",
   young: "#f1a841",
   medium: "#eea03a",
@@ -60,12 +59,20 @@ const CHEDDAR_BY_AGE: Record<string, string> = {
   extra_aged: "#df8c2b",
 };
 
-const GOUDA_BY_AGE: Record<string, string> = {
+const GOLD_BY_AGE: Record<string, string> = {
   fresh: "#f1cf6c",
   young: "#f0cb62",
   medium: "#ecbb4c",
   aged: "#e0a235",
   extra_aged: "#d4912b",
+};
+
+const STRAW_BY_AGE: Record<string, string> = {
+  fresh: "#f3e3a8",
+  young: "#f1e0a2",
+  medium: "#eed98f",
+  aged: "#e6cb78",
+  extra_aged: "#e0c26c",
 };
 
 const RIND = {
@@ -151,42 +158,23 @@ function formOf(c: Cheese, name: string): WedgeForm {
   return "block";
 }
 
-function pasteOf(c: Cheese, name: string): { paste: string; marble: string | null } {
-  const white = /\bwhite\b|\bblanco\b/.test(name);
-  const aged = c.age_band === "aged" || c.age_band === "extra_aged";
-  switch (c.family) {
-    case "cheddar":
-      return { paste: white ? IVORY : (CHEDDAR_BY_AGE[c.age_band] ?? ORANGE), marble: null };
-    case "colby_jack":
-      if (/colby.?jack|co.?jack|marble/.test(name)) return { paste: IVORY, marble: ORANGE };
-      if (/colby|longhorn/.test(name)) return { paste: white ? IVORY : ORANGE, marble: null };
-      return { paste: IVORY, marble: null };
-    case "alpine":
-      return { paste: aged ? "#e6c873" : "#eed98f", marble: null };
-    case "gouda_edam":
-      return { paste: GOUDA_BY_AGE[c.age_band] ?? "#ecbb4c", marble: null };
-    case "blue":
-      return { paste: "#f3edd8", marble: null };
-    case "bloomy":
-      return { paste: "#f5e9bf", marble: null };
-    case "washed_rind":
-      return { paste: "#f0dc9a", marble: null };
-    case "pasta_filata":
-      return { paste: /provolone/.test(name) ? "#f1e3ae" : "#f8f2df", marble: null };
-    case "italian_hard":
-      return { paste: aged ? "#e2c672" : "#ebd48a", marble: null };
-    case "fresh":
-    case "brined":
-    case "hispanic":
+/** The body colour is a field of the record (vocab.color, from the tagging
+ *  table or a colour word in the product's own name). Here it only becomes a
+ *  paint: three of the six deepen with age, as the cheeses do. */
+function pasteOf(c: Cheese): { paste: string; marble: string | null } {
+  switch (c.color) {
+    case "white":
       return { paste: WHITE, marble: null };
-    case "semi_soft_table":
-      return { paste: "#f2e0a0", marble: null };
-    case "curds":
-      return { paste: white ? IVORY : "#f6c95c", marble: null };
-    case "spreads_processed":
-      return { paste: white ? IVORY : "#f0a848", marble: null };
+    case "ivory":
+      return { paste: IVORY, marble: null };
+    case "marbled":
+      return { paste: IVORY, marble: ORANGE };
+    case "orange":
+      return { paste: ORANGE_BY_AGE[c.age_band] ?? ORANGE, marble: null };
+    case "gold":
+      return { paste: GOLD_BY_AGE[c.age_band] ?? "#ecbb4c", marble: null };
     default:
-      return { paste: "#f1e2ac", marble: null };
+      return { paste: STRAW_BY_AGE[c.age_band] ?? "#eed98f", marble: null };
   }
 }
 
@@ -213,7 +201,7 @@ function eyesOf(c: Cheese, name: string): WedgeSpec["eyes"] {
 export function wedgeSpec(c: Cheese): WedgeSpec {
   const name = fold(c.name);
   const form = formOf(c, name);
-  const { paste, marble } = pasteOf(c, name);
+  const { paste, marble } = pasteOf(c);
   return {
     form,
     paste,

@@ -225,7 +225,9 @@ test("every cheese is drawn, and a board draws its picks", async ({ page }) => {
   test.skip(!trio, "no weekly trio in the data");
   const ids = trio.picks.map((p) => p.cheese_id);
   await page.goto(`/cheese-census/?view=board&bsize=5&b=${ids.join(",")}`);
-  const art = page.locator(".board-pane svg.board-art");
+  // The reader's own board; a featured board without a photo draws itself too.
+  const art = page.locator(".board-pane svg.board-art:not(.featured-card *)");
+  await expect(page.locator(".featured-card svg.board-art").first()).toBeVisible();
   await expect(art).toBeVisible();
   // Three picks drawn, two places still marked out.
   await expect(art.locator("svg")).toHaveCount(3);

@@ -1,5 +1,7 @@
+import { useEffect, useRef } from "react";
 import type { Cheese, Creamery, WeeklyTrio } from "../types";
 import { safeHref } from "../data";
+import { COUNTING, countTrio, sponsorHref } from "../count";
 import Wedge from "./Wedge";
 
 /** "This week's three": three cheeses recommended by a local business (the
@@ -13,6 +15,7 @@ export default function TrioCard({
   onOpen,
   onUse,
   useLabel,
+  placement,
 }: {
   trio: WeeklyTrio;
   /** The three picks, resolved, in the picker's order. */
@@ -22,12 +25,33 @@ export default function TrioCard({
   /** Seed the Board Builder with the three. */
   onUse: () => void;
   useLabel: string;
+  /** Where the card sits, for the click counts (count.ts). */
+  placement: "catalog" | "board";
 }) {
   const sponsored = trio.source === "sponsored";
-  const href = safeHref(trio.url);
+  const safe = safeHref(trio.url);
+  const href = safe ? sponsorHref(safe) : null;
+  // "Seen" means at least half the card was on screen, not merely rendered.
+  const card = useRef<HTMLElement>(null);
+  useEffect(() => {
+    const el = card.current;
+    if (!COUNTING || !el) return;
+    const watch = new IntersectionObserver(
+      (entries) => {
+        if (entries.some((e) => e.isIntersecting)) {
+          countTrio(trio.id, "seen", placement);
+          watch.disconnect();
+        }
+      },
+      { threshold: 0.5 },
+    );
+    watch.observe(el);
+    return () => watch.disconnect();
+  }, [trio.id, placement]);
   const notes = new Map(trio.picks.map((p) => [p.cheese_id, p.note]));
   return (
     <section
+      ref={card}
       className={`highlight trio${sponsored ? " sponsored" : ""}`}
       aria-label={
         sponsored
@@ -43,7 +67,12 @@ export default function TrioCard({
             {" "}
             picked by{" "}
             {href ? (
-              <a href={href} target="_blank" rel="noopener noreferrer sponsored">
+              <a
+                href={href}
+                target="_blank"
+                rel="noopener noreferrer sponsored"
+                onClick={() => countTrio(trio.id, "link")}
+              >
                 {trio.name}
               </a>
             ) : (
@@ -61,7 +90,10 @@ export default function TrioCard({
               <button
                 type="button"
                 className="trio-pick"
-                onClick={() => onOpen(cheese.id)}
+                onClick={() => {
+                  countTrio(trio.id, "pick", cheese.id);
+                  onOpen(cheese.id);
+                }}
                 data-chid={cheese.id}
               >
                 <Wedge cheese={cheese} className="trio-wedge" />
@@ -79,7 +111,14 @@ export default function TrioCard({
           );
         })}
       </ol>
-      <button type="button" className="trio-use" onClick={onUse}>
+      <button
+        type="button"
+        className="trio-use"
+        onClick={() => {
+          countTrio(trio.id, "board", placement);
+          onUse();
+        }}
+      >
         {useLabel}
       </button>
     </section>

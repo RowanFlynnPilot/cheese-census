@@ -61,6 +61,8 @@ export interface Cheese {
   texture: string;
   age_band: string;
   rind: string;
+  /** The usual colour of the body (vocab.color); the drawings use it. */
+  color: string;
   flavor: string[];
   add_ins: string[];
   raw_milk: boolean | null;

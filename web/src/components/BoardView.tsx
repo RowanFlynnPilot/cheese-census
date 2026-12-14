@@ -202,7 +202,8 @@ export default function BoardView({
       shareUrl,
     );
     setPictured(result === "failed" ? "failed" : result === "saved" ? "saved" : "idle");
-    if (result === "saved") window.setTimeout(() => setPictured("idle"), 2400);
+    if (result === "saved" || result === "failed")
+      window.setTimeout(() => setPictured("idle"), result === "failed" ? 4000 : 2400);
   }
 
   // Submissions go through the newsroom — the reader's own mail client, their
@@ -582,6 +583,7 @@ export default function BoardView({
                 )
               }
               useLabel="Use these three"
+              placement="board"
             />
           </div>
         )}
@@ -672,6 +674,7 @@ export default function BoardView({
                       const wins = awardsByCheese.get(cheese.id)?.length ?? 0;
                       return (
                         <div className="sheet-row" key={cheese.id}>
+                          <Wedge cheese={cheese} className="sh-wedge" />
                           <span className="sh-name">{cheese.name}</span>
                           <span className="sh-facts">
                             {plainFacts(cheese)}
@@ -754,6 +757,14 @@ export default function BoardView({
                       loading="lazy"
                       decoding="async"
                       onError={(e) => (e.currentTarget.style.display = "none")}
+                    />
+                  )}
+                  {!b.image && (
+                    <BoardArt
+                      picks={b.cheese_ids
+                        .map((id) => cheesesById.get(id))
+                        .filter((c): c is Cheese => !!c)}
+                      size={b.cheese_ids.length}
                     />
                   )}
                   <span className="kicker">
