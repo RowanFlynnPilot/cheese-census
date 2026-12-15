@@ -559,3 +559,18 @@ by hand with `web/scripts/og-card.mjs`. **Trio click counts**
 on only when the repository variables `SUPABASE_URL` and `SUPABASE_ANON_KEY`
 are set, keep daily totals and nothing about the reader, and About discloses
 them from the same switch. A sold week's link carries UTM tags either way.
+
+**The match quiz** (`?view=quiz`, `web/src/quiz.ts`, `components/QuizView.tsx`)
+is the first tentpole on the reader layer: five plain questions (strength, how
+it is eaten, a flavor leaning, plain or with something in it, familiar or new),
+each answer a set of census fields, three cheeses out. It is the third pure
+engine beside the recommender and the board scorer: deterministic, one cheese
+per maker and per folded name, awards break ties and never outrank fit, and a
+cheese that fits less than half of what was asked is not shown. The answers
+are the whole state and travel in the link (`quiz=0.1.3.2.0`), so a shared
+link opens the same three. It is entered from the catalog's Try row, not a
+fifth tab; it has no sponsor slot yet. The wording of the questions and the
+field lists behind each answer are editorial and live at the top of `quiz.ts`.
+`scripts/evidence.py` now also writes a reading order onto each review-tier
+classification (`triage`: clear-upgrade 34, clear-keep 5, needs-eye 26, with
+the open `question`); it decides nothing and `promote.py` never reads it.

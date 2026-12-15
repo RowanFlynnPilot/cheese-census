@@ -54,6 +54,8 @@ interface Props {
   onOpen: (id: string) => void;
   query: string;
   onQuery: (v: string) => void;
+  /** Open the match quiz from its first question. */
+  onQuiz: () => void;
   family: string;
   onFamily: (v: string) => void;
   texture: string;
@@ -115,6 +117,7 @@ export default function CheeseBrowse({
   onOpen,
   query,
   onQuery,
+  onQuiz,
   family,
   onFamily,
   texture,
@@ -423,6 +426,9 @@ export default function CheeseBrowse({
                 {example}
               </button>
             ))}
+            <button type="button" className="quiz-door" onClick={onQuiz}>
+              Not sure? Take the match quiz
+            </button>
           </div>
         )}
         <div className="filter-toggles" hidden={folded}>

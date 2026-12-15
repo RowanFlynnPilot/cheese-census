@@ -74,6 +74,7 @@ import CheeseBrowse, {
 import CheeseDetail from "./components/CheeseDetail";
 import DrawingKey from "./components/DrawingKey";
 import { COUNTING } from "./count";
+import { QUIZ, formatAnswers, parseAnswers } from "./quiz";
 import BoardView from "./components/BoardView";
 import { shareBase } from "./share";
 import type { Cheese } from "./types";
@@ -82,6 +83,7 @@ import type { Cheese } from "./types";
 // needs them: they load the first time that view shows.
 const MapView = lazy(() => import("./components/MapView"));
 const NumbersView = lazy(() => import("./components/NumbersView"));
+const QuizView = lazy(() => import("./components/QuizView"));
 
 // Flip to "reviewed" once data/overrides/ has been through editorial review:
 //   VITE_DATA_STATUS=reviewed npm run build
@@ -153,7 +155,7 @@ function nearness(query: string, text: string): number {
   return Math.max(dice(query, text), sum / typed.length);
 }
 
-type ViewKey = "map" | "cheeses" | "board" | "numbers";
+type ViewKey = "map" | "cheeses" | "board" | "numbers" | "quiz";
 
 // The view is shareable: filters live in the query string, the open record in
 // the hash. Creamery ids are single-hyphen slugs; cheese ids are
@@ -192,6 +194,7 @@ function initialView(): ViewKey {
   const view = initialParam("view");
   if (view === "board") return "board";
   if (view === "numbers") return "numbers";
+  if (view === "quiz") return "quiz";
   // "catalog" is what the tab says, so a hand-typed link gets there too.
   return view === "cheeses" || view === "catalog" ? "cheeses" : "map";
 }
@@ -381,6 +384,15 @@ export default function App() {
   useEffect(() => {
     if (view !== "numbers") return;
     setNumbersMounted(true);
+    setSelectedCheeseId(null);
+  }, [view]);
+  // The match quiz, the same way. Its answers are the whole of its state and
+  // travel in the link (?view=quiz&quiz=0.2.1.0.1).
+  const [quizMounted, setQuizMounted] = useState(() => view === "quiz");
+  const [quizAnswers, setQuizAnswers] = useState(() => parseAnswers(initialParam("quiz")));
+  useEffect(() => {
+    if (view !== "quiz") return;
+    setQuizMounted(true);
     setSelectedCheeseId(null);
   }, [view]);
   useEffect(() => {
@@ -1084,6 +1096,9 @@ export default function App() {
       if (board.ids.length) params.set("b", board.ids.join(","));
     } else if (view === "numbers") {
       params.set("view", "numbers");
+    } else if (view === "quiz") {
+      params.set("view", "quiz");
+      if (quizAnswers.length) params.set("quiz", formatAnswers(quizAnswers));
     } else {
       if (query) params.set("q", query);
       if (county) params.set("county", county);
@@ -1111,6 +1126,8 @@ export default function App() {
     document.title =
       view === "numbers"
         ? "By the numbers — The Cheese Census"
+        : view === "quiz"
+        ? "The match quiz — The Cheese Census"
         : view !== "map" && selectedCheese
         ? `${selectedCheese.name} — The Cheese Census`
         : view === "map" && selected
@@ -1123,6 +1140,7 @@ export default function App() {
     return () => window.clearTimeout(timer);
   }, [
     view,
+    quizAnswers,
     query,
     county,
     retailOnly,
@@ -1191,6 +1209,7 @@ export default function App() {
     const open =
       narrow &&
       view !== "numbers" &&
+      view !== "quiz" &&
       (view === "map" ? selectedId !== null : selectedCheeseId !== null);
     const covered = document.querySelectorAll<HTMLElement>(
       ".skip-links, .masthead, .draftbar, .sidebar, .mobile-flip, .cheese-main, .board-scroll, .colophon",
@@ -1569,7 +1588,9 @@ export default function App() {
       ? `${fmt(cheesesShown.length)} of ${fmt(activeCheeses.length)}${narrow ? "" : " cheeses"}`
       : view === "board"
         ? `${boardCheeses.length} of ${board.size}${narrow ? " picked" : " on the board"}`
-        : `${shown.length} of ${activeCreameries.length}${narrow ? "" : " creameries"}`;
+        : view === "quiz"
+          ? `${Math.min(quizAnswers.length + 1, QUIZ.length)} of ${QUIZ.length}${narrow ? "" : " questions"}`
+          : `${shown.length} of ${activeCreameries.length}${narrow ? "" : " creameries"}`;
 
   // One panel, placed in whichever pane is active — two mounted copies would
   // fight over focus and duplicate the aria ids.
@@ -1629,7 +1650,7 @@ export default function App() {
     <div className="app" data-view={view}>
       <div className="skip-links">
         <a className="skip-link" href="#main" onClick={skipTo("#main")}>
-          Skip to the {view === "map" ? "creamery list" : view === "cheeses" ? "cheese catalog" : view === "numbers" ? "numbers" : "cheese board"}
+          Skip to the {view === "map" ? "creamery list" : view === "cheeses" ? "cheese catalog" : view === "numbers" ? "numbers" : view === "quiz" ? "match quiz" : "cheese board"}
         </a>
         {/* The map's own controls sit after the whole list in the Tab order;
             this lands on the map itself (arrow keys pan it, + and − zoom).
@@ -2130,6 +2151,10 @@ export default function App() {
               adoptBoard(ids, title);
               transition(() => setView("board"));
             }}
+            onQuiz={() => {
+              setQuizAnswers([]);
+              transition(() => setView("quiz"));
+            }}
             selectedId={selectedCheeseId}
             onOpen={(id) => transition(() => setSelectedCheeseId(id))}
             query={cheeseQuery}
@@ -2194,6 +2219,25 @@ export default function App() {
           {view === "board" && cheeseDetailNode}
         </div>
 
+        <div className={`numbers-pane${view === "quiz" ? "" : " view-off"}`}>
+          {quizMounted && data && (
+            <Suspense fallback={null}>
+              <QuizView
+                cheeses={activeCheeses}
+                creameriesById={creameriesById}
+                awardsByCheese={awardsByCheese}
+                answers={quizAnswers}
+                onAnswers={setQuizAnswers}
+                onOpen={openCheese}
+                onStartBoard={(ids) => {
+                  adoptBoard(ids, "your three from the match quiz");
+                  transition(() => setView("board"));
+                }}
+                onBrowse={() => transition(() => setView("cheeses"))}
+              />
+            </Suspense>
+          )}
+        </div>
         <div className={`numbers-pane${view === "numbers" ? "" : " view-off"}`}>
           {numbersMounted && data && (
             <Suspense fallback={null}>

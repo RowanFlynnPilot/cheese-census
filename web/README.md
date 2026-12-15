@@ -459,6 +459,18 @@ overlay.
   week's link always carries `utm_source=wausaupilotandreview`,
   `utm_medium=sponsorship`, `utm_campaign=cheese-census-weekly-three`.
 
+### The match quiz
+
+`?view=quiz` asks five questions and returns three cheeses; `quiz=0.1.3.2.0`
+carries the answers (one digit per question, in order), so the link is the
+result. A malformed or out-of-range digit ends the list there and the quiz
+opens at that question. `src/quiz.ts` holds the questions and the matching
+(unit-tested in `engines.test.ts`); `QuizView` is lazy-loaded and reuses
+`BoardArt` and the picture helper ("My three Wisconsin cheeses"). The door is
+the "Not sure? Take the match quiz" button in the catalog's Try row. A present
+flavor petal now carries an ink edge (the pale petal colours were under 3:1
+against the track).
+
 ## Shareable views
 
 The active view lives in the URL, so a story or embed can link straight to it.

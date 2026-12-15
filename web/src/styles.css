@@ -4847,3 +4847,149 @@ main.viewport {
 .key-eg {
   color: var(--ink-soft);
 }
+
+/* The match quiz: one question at a time, then three cheeses. */
+.quiz {
+  max-width: 720px;
+  margin: 0 auto;
+  padding: 1.6rem 1.25rem 3.5rem;
+}
+
+.quiz-step {
+  margin: 0.5rem 0 0;
+  color: var(--ink-soft);
+  font-family: var(--mono);
+  font-size: 0.82rem;
+}
+
+.quiz-ask {
+  font-family: var(--display);
+  font-weight: 500;
+  font-size: clamp(1.6rem, 4.4vw, 2.5rem);
+  line-height: 1.15;
+  margin: 0.3rem 0 1.1rem;
+  text-wrap: balance;
+}
+
+.quiz-ask:focus {
+  outline: none;
+}
+
+.quiz-answers {
+  display: grid;
+  gap: 0.6rem;
+}
+
+.quiz-answer {
+  min-height: 3.4rem;
+  padding: 0.7rem 1rem;
+  border: 1px solid var(--rule-strong);
+  border-radius: 8px;
+  background: #fff;
+  font: inherit;
+  font-size: 1.08rem;
+  font-weight: 600;
+  color: var(--ink);
+  text-align: left;
+  cursor: pointer;
+}
+
+.quiz-nav {
+  margin: 1.1rem 0 0;
+  min-height: 1.5rem;
+}
+
+.quiz-note,
+.quiz-you {
+  color: var(--ink-soft);
+  max-width: 62ch;
+  text-wrap: pretty;
+}
+
+.quiz-note {
+  margin: 1.2rem 0 0;
+  font-size: 0.9rem;
+}
+
+.quiz-you {
+  margin: -0.5rem 0 1rem;
+}
+
+.quiz .board-art {
+  display: block;
+  max-width: 30rem;
+  margin: 0 0 1rem;
+}
+
+.quiz-results {
+  list-style: none;
+  margin: 0 0 1.2rem;
+  padding: 0;
+  display: grid;
+  gap: 0.6rem;
+}
+
+.quiz-result {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 0.9rem;
+  padding: 0.7rem 0.9rem;
+  border: 1px solid var(--rule);
+  border-radius: 8px;
+  background: #fff;
+  font: inherit;
+  color: var(--ink);
+  text-align: left;
+  cursor: pointer;
+}
+
+.quiz-wedge {
+  width: 5.2rem;
+  height: auto;
+  flex: none;
+}
+
+.quiz-text {
+  display: grid;
+  gap: 0.1rem;
+  min-width: 0;
+}
+
+.quiz-name {
+  font-family: var(--display);
+  font-weight: 600;
+  font-size: 1.2rem;
+  line-height: 1.2;
+}
+
+.quiz-maker,
+.quiz-why {
+  color: var(--ink-soft);
+  font-size: 0.9rem;
+}
+
+.search-examples .quiz-door {
+  border-color: var(--teal-dark);
+  background: var(--teal-dark);
+  color: #fff;
+  font-weight: 600;
+}
+
+@media (hover: hover) {
+  .quiz-answer:hover,
+  .quiz-result:hover {
+    border-color: var(--teal);
+    box-shadow: var(--shadow);
+  }
+}
+
+@media (max-width: 760px) {
+  .quiz {
+    padding: 1.1rem 1rem 3rem;
+  }
+
+  .quiz-wedge {
+    width: 4.2rem;
+  }
+}

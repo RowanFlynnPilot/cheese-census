@@ -11,7 +11,9 @@
     "flags": [],
     "id": "20-mile-organic",
     "name": "20-Mile Organic",
-    "tier": "auto"
+    "question": null,
+    "tier": "auto",
+    "triage": null
   },
   {
     "city": "Clear Lake",
@@ -25,7 +27,9 @@
     "flags": [],
     "id": "afp-advanced-food-products-llc",
     "name": "AFP Advanced Food Products LLC",
-    "tier": "auto"
+    "question": null,
+    "tier": "auto",
+    "triage": null
   },
   {
     "city": "Appleton",
@@ -52,7 +56,9 @@
     "flags": [],
     "id": "agropur-inc",
     "name": "Agropur, Inc.",
-    "tier": "auto"
+    "question": null,
+    "tier": "auto",
+    "triage": null
   },
   {
     "city": "Richland Center",
@@ -66,7 +72,9 @@
     "flags": [],
     "id": "alcam-creamery",
     "name": "Alcam Creamery",
-    "tier": "auto"
+    "question": null,
+    "tier": "auto",
+    "triage": null
   },
   {
     "city": "Fond du Lac",
@@ -93,7 +101,9 @@
     ],
     "id": "all-star-ltd",
     "name": "All Star, LTD",
-    "tier": "review"
+    "question": "a consumer brand, but no cheese on its licence: is it a maker, or a packer and seller of others' cheese?",
+    "tier": "review",
+    "triage": "needs-eye"
   },
   {
     "city": "Sturtevant",
@@ -112,7 +122,9 @@
     "flags": [],
     "id": "alpinage-cheese-llc",
     "name": "Alpinage Cheese LLC",
-    "tier": "auto"
+    "question": null,
+    "tier": "auto",
+    "triage": null
   },
   {
     "city": "Monroe",
@@ -126,7 +138,9 @@
     "flags": [],
     "id": "alpine-slicing-cheese-conversion-company",
     "name": "Alpine Slicing & Cheese Conversion Company",
-    "tier": "auto"
+    "question": null,
+    "tier": "auto",
+    "triage": null
   },
   {
     "city": "Port Washington",
@@ -140,7 +154,9 @@
     "flags": [],
     "id": "amazing-ice-cream-llc",
     "name": "Amazing Ice Cream LLC",
-    "tier": "auto"
+    "question": null,
+    "tier": "auto",
+    "triage": null
   },
   {
     "city": "Belleville",
@@ -154,7 +170,9 @@
     "flags": [],
     "id": "amlat-llc",
     "name": "Amlat, LLC",
-    "tier": "auto"
+    "question": null,
+    "tier": "auto",
+    "triage": null
   },
   {
     "city": "New Berlin",
@@ -168,7 +186,9 @@
     "flags": [],
     "id": "archer-daniels-midland-company",
     "name": "Archer Daniels Midland Company",
-    "tier": "auto"
+    "question": null,
+    "tier": "auto",
+    "triage": null
   },
   {
     "city": "Arena",
@@ -195,7 +215,9 @@
     "flags": [],
     "id": "arena-cheese",
     "name": "Arena Cheese",
-    "tier": "auto"
+    "question": null,
+    "tier": "auto",
+    "triage": null
   },
   {
     "city": "Kaukauna",
@@ -224,7 +246,9 @@
     "flags": [],
     "id": "arla-foods-production-llc-arla-foods-amba",
     "name": "Arla Foods, Inc.",
-    "tier": "auto"
+    "question": null,
+    "tier": "auto",
+    "triage": null
   },
   {
     "city": "Blair",
@@ -251,7 +275,9 @@
     "flags": [],
     "id": "associated-milk-producers-inc",
     "name": "Associated Milk Producers, Inc.",
-    "tier": "auto"
+    "question": null,
+    "tier": "auto",
+    "triage": null
   },
   {
     "city": "Madison",
@@ -278,7 +304,9 @@
     ],
     "id": "babcock-hall-dairy-plant",
     "name": "Babcock Hall Dairy Plant",
-    "tier": "review"
+    "question": null,
+    "tier": "review",
+    "triage": "clear-upgrade"
   },
   {
     "city": "Elroy",
@@ -292,7 +320,9 @@
     "flags": [],
     "id": "bardo-custom-blending",
     "name": "Bardo Custom Blending",
-    "tier": "auto"
+    "question": null,
+    "tier": "auto",
+    "triage": null
   },
   {
     "city": "Hillpoint",
@@ -306,7 +336,9 @@
     "flags": [],
     "id": "bear-valley-affinage",
     "name": "Bear Valley Affinage",
-    "tier": "auto"
+    "question": null,
+    "tier": "auto",
+    "triage": null
   },
   {
     "city": "Little Chute",
@@ -325,10 +357,12 @@
     "flags": [],
     "id": "bel-brands-usa",
     "name": "Bel Brands USA",
-    "tier": "auto"
+    "question": null,
+    "tier": "auto",
+    "triage": null
   },
   {
-    "city": "Green Bay",
+    "city": "Denmark",
     "classification": "creamery",
     "evidence": [
       {
@@ -352,7 +386,9 @@
     "flags": [],
     "id": "belgioioso-cheese-inc",
     "name": "BelGioioso Cheese, Inc.",
-    "tier": "auto"
+    "question": null,
+    "tier": "auto",
+    "triage": null
   },
   {
     "city": "Appleton",
@@ -371,7 +407,9 @@
     "flags": [],
     "id": "bella-pak-llc",
     "name": "MCT Dairies, Inc.",
-    "tier": "auto"
+    "question": null,
+    "tier": "auto",
+    "triage": null
   },
   {
     "city": "Shawano",
@@ -385,7 +423,9 @@
     "flags": [],
     "id": "belle-plaine-cheese",
     "name": "Belle Plaine Cheese",
-    "tier": "auto"
+    "question": null,
+    "tier": "auto",
+    "triage": null
   },
   {
     "city": "Plover",
@@ -412,7 +452,9 @@
     ],
     "id": "biery-cheese-company",
     "name": "Biery Cheese Company",
-    "tier": "review"
+    "question": null,
+    "tier": "review",
+    "triage": "clear-keep"
   },
   {
     "city": "Port Washington",
@@ -439,7 +481,9 @@
     ],
     "id": "blakesville-creamery",
     "name": "Blakesville Creamery",
-    "tier": "review"
+    "question": null,
+    "tier": "review",
+    "triage": "clear-upgrade"
   },
   {
     "city": "Blue Mounds",
@@ -458,7 +502,9 @@
     "flags": [],
     "id": "bleu-mont-dairy",
     "name": "Bleu Mont Dairy",
-    "tier": "auto"
+    "question": null,
+    "tier": "auto",
+    "triage": null
   },
   {
     "city": "Chilton",
@@ -472,7 +518,9 @@
     "flags": [],
     "id": "briess-industries-inc",
     "name": "Briess Industries, Inc.",
-    "tier": "auto"
+    "question": null,
+    "tier": "auto",
+    "triage": null
   },
   {
     "city": "Darlington",
@@ -495,7 +543,9 @@
     "flags": [],
     "id": "brunkow-cheese-of-wisconsin-inc",
     "name": "Brunkow Cheese of Wisconsin, Inc.",
-    "tier": "auto"
+    "question": null,
+    "tier": "auto",
+    "triage": null
   },
   {
     "city": "Monroe",
@@ -509,7 +559,9 @@
     "flags": [],
     "id": "bruno-beef-strips",
     "name": "Bruno Beef Strips",
-    "tier": "auto"
+    "question": null,
+    "tier": "auto",
+    "triage": null
   },
   {
     "city": "Grantsburg",
@@ -536,7 +588,9 @@
     "flags": [],
     "id": "burnett-dairy-cooperative",
     "name": "Burnett Dairy Cooperative",
-    "tier": "auto"
+    "question": null,
+    "tier": "auto",
+    "triage": null
   },
   {
     "city": "Blue River",
@@ -550,7 +604,9 @@
     "flags": [],
     "id": "capri-cheese",
     "name": "Capri Cheese",
-    "tier": "auto"
+    "question": null,
+    "tier": "auto",
+    "triage": null
   },
   {
     "city": "Black Creek",
@@ -564,7 +620,9 @@
     "flags": [],
     "id": "caprine-supreme-llc",
     "name": "Caprine Supreme, LLC",
-    "tier": "auto"
+    "question": null,
+    "tier": "auto",
+    "triage": null
   },
   {
     "city": "La Valle",
@@ -591,7 +649,9 @@
     "flags": [],
     "id": "carr-valley-cheese-company-inc",
     "name": "Carr Valley Cheese Company, Inc.",
-    "tier": "auto"
+    "question": null,
+    "tier": "auto",
+    "triage": null
   },
   {
     "city": "Cascade",
@@ -611,7 +671,9 @@
     "flags": [],
     "id": "cascade-cheese-co",
     "name": "Cascade Cheese Co",
-    "tier": "auto"
+    "question": null,
+    "tier": "auto",
+    "triage": null
   },
   {
     "city": "Manitowoc",
@@ -625,7 +687,9 @@
     "flags": [],
     "id": "cedar-crest-ice-cream",
     "name": "Cedar Crest Ice Cream",
-    "tier": "auto"
+    "question": null,
+    "tier": "auto",
+    "triage": null
   },
   {
     "city": "Plain",
@@ -652,7 +716,9 @@
     "flags": [],
     "id": "cedar-grove-cheese-inc",
     "name": "Cedar Grove Cheese, Inc.",
-    "tier": "auto"
+    "question": null,
+    "tier": "auto",
+    "triage": null
   },
   {
     "city": "Belgium",
@@ -675,7 +741,9 @@
     "flags": [],
     "id": "cedar-valley-cheese-inc",
     "name": "Cedar Valley Cheese, Inc.",
-    "tier": "auto"
+    "question": null,
+    "tier": "auto",
+    "triage": null
   },
   {
     "city": "Belgium",
@@ -689,7 +757,9 @@
     "flags": [],
     "id": "cedar-valley-cheese-store",
     "name": "Cedar Valley Cheese Store",
-    "tier": "auto"
+    "question": null,
+    "tier": "auto",
+    "triage": null
   },
   {
     "city": "Madison",
@@ -709,7 +779,9 @@
     "flags": [],
     "id": "center-for-dairy-research",
     "name": "Center For Dairy Research",
-    "tier": "auto"
+    "question": null,
+    "tier": "auto",
+    "triage": null
   },
   {
     "city": "Sparta",
@@ -729,7 +801,9 @@
     "flags": [],
     "id": "century-foods-international",
     "name": "Century Foods International",
-    "tier": "auto"
+    "question": null,
+    "tier": "auto",
+    "triage": null
   },
   {
     "city": "Milwaukee",
@@ -748,7 +822,9 @@
     "flags": [],
     "id": "cesar-s-cheese-llc",
     "name": "Cesar's Cheese LLC",
-    "tier": "auto"
+    "question": null,
+    "tier": "auto",
+    "triage": null
   },
   {
     "city": "Monroe",
@@ -767,7 +843,9 @@
     "flags": [],
     "id": "chalet-cheese-cooperative",
     "name": "Chalet Cheese Cooperative",
-    "tier": "auto"
+    "question": null,
+    "tier": "auto",
+    "triage": null
   },
   {
     "city": "Monroe",
@@ -781,7 +859,9 @@
     "flags": [],
     "id": "cheese-louise-inc",
     "name": "Cheese Louise Inc.",
-    "tier": "auto"
+    "question": null,
+    "tier": "auto",
+    "triage": null
   },
   {
     "city": "Durand",
@@ -800,7 +880,9 @@
     "flags": [],
     "id": "cheese-merchants-of-america",
     "name": "Cheese Merchants of America",
-    "tier": "auto"
+    "question": null,
+    "tier": "auto",
+    "triage": null
   },
   {
     "city": "Blanchardville",
@@ -814,7 +896,9 @@
     "flags": [],
     "id": "cheese-pirates-llc",
     "name": "Cheese Pirates LLC",
-    "tier": "auto"
+    "question": null,
+    "tier": "auto",
+    "triage": null
   },
   {
     "city": "Bancroft",
@@ -828,7 +912,9 @@
     "flags": [],
     "id": "cheese-pleasers-inc",
     "name": "Cheese Pleasers Inc.",
-    "tier": "auto"
+    "question": null,
+    "tier": "auto",
+    "triage": null
   },
   {
     "city": "Cottage Grove",
@@ -855,7 +941,9 @@
     ],
     "id": "cheeses-of-wisconsin-the-big-moo",
     "name": "Cheeses of Wisconsin (The Big Moo)",
-    "tier": "review"
+    "question": "a consumer brand, but no cheese on its licence: is it a maker, or a packer and seller of others' cheese?",
+    "tier": "review",
+    "triage": "needs-eye"
   },
   {
     "city": "Madison",
@@ -869,7 +957,9 @@
     "flags": [],
     "id": "chocolate-shoppe-ice-cream",
     "name": "Chocolate Shoppe Ice Cream",
-    "tier": "auto"
+    "question": null,
+    "tier": "auto",
+    "triage": null
   },
   {
     "city": "Fond Du Lac",
@@ -888,7 +978,9 @@
     "flags": [],
     "id": "clearview-dairy-atwo-cheese-llc",
     "name": "Clearview Dairy aTwo Cheese LLC",
-    "tier": "auto"
+    "question": null,
+    "tier": "auto",
+    "triage": null
   },
   {
     "city": "Athens",
@@ -902,7 +994,9 @@
     "flags": [],
     "id": "clover-meadows-family-farm",
     "name": "Clover Meadows Family Farm",
-    "tier": "auto"
+    "question": null,
+    "tier": "auto",
+    "triage": null
   },
   {
     "city": "Monroe",
@@ -924,7 +1018,9 @@
     ],
     "id": "colony-brands-inc",
     "name": "Colony Brands, Inc",
-    "tier": "review"
+    "question": null,
+    "tier": "review",
+    "triage": "clear-upgrade"
   },
   {
     "city": "Menomonie",
@@ -938,7 +1034,9 @@
     "flags": [],
     "id": "conagra-grocery-products-co",
     "name": "Conagra Grocery Products Co.",
-    "tier": "auto"
+    "question": null,
+    "tier": "auto",
+    "triage": null
   },
   {
     "city": "Clear Lake",
@@ -960,7 +1058,9 @@
     ],
     "id": "cosmic-wheel-creamery",
     "name": "Cosmic Wheel Creamery",
-    "tier": "review"
+    "question": null,
+    "tier": "review",
+    "triage": "clear-upgrade"
   },
   {
     "city": "Weston",
@@ -974,7 +1074,9 @@
     "flags": [],
     "id": "country-fresh-products-llc",
     "name": "Country Fresh Products, LLC",
-    "tier": "auto"
+    "question": null,
+    "tier": "auto",
+    "triage": null
   },
   {
     "city": "Chippewa Fls",
@@ -996,7 +1098,9 @@
     ],
     "id": "cow-caviar",
     "name": "Cow Caviar",
-    "tier": "review"
+    "question": "the research did not settle whether it sells under its own name",
+    "tier": "review",
+    "triage": "needs-eye"
   },
   {
     "city": "Superior",
@@ -1010,7 +1114,9 @@
     "flags": [],
     "id": "crank-and-dasher",
     "name": "Crank and Dasher",
-    "tier": "auto"
+    "question": null,
+    "tier": "auto",
+    "triage": null
   },
   {
     "city": "Waterloo",
@@ -1033,7 +1139,9 @@
     "flags": [],
     "id": "crave-brothers-farmstead-cheese-l-l-c",
     "name": "Crave Brothers Farmstead Cheese, L.L.C.",
-    "tier": "auto"
+    "question": null,
+    "tier": "auto",
+    "triage": null
   },
   {
     "city": "Oconomowoc",
@@ -1053,7 +1161,9 @@
     "flags": [],
     "id": "create-a-pack-foods-inc",
     "name": "Create-A-Pack Foods, Inc.",
-    "tier": "auto"
+    "question": null,
+    "tier": "auto",
+    "triage": null
   },
   {
     "city": "Osceola",
@@ -1072,7 +1182,9 @@
     "flags": [],
     "id": "crystal-ball-farms",
     "name": "Crystal Ball Farms",
-    "tier": "auto"
+    "question": null,
+    "tier": "auto",
+    "triage": null
   },
   {
     "city": "Lake Mills",
@@ -1093,7 +1205,9 @@
     ],
     "id": "crystal-farms-dairy-co",
     "name": "Crystal Farms - Michael Foods, Inc.",
-    "tier": "review"
+    "question": "no web research on file: does it sell cheese under its own name?",
+    "tier": "review",
+    "triage": "needs-eye"
   },
   {
     "city": "Colfax",
@@ -1107,7 +1221,9 @@
     "flags": [],
     "id": "ctl-foods-inc",
     "name": "CTL Foods, Inc.",
-    "tier": "auto"
+    "question": null,
+    "tier": "auto",
+    "triage": null
   },
   {
     "city": "Argyle",
@@ -1121,7 +1237,9 @@
     "flags": [],
     "id": "curran-s-foods",
     "name": "Curran's Foods",
-    "tier": "auto"
+    "question": null,
+    "tier": "auto",
+    "triage": null
   },
   {
     "city": "Chili",
@@ -1141,7 +1259,9 @@
     "flags": [],
     "id": "dairiconcepts-lp",
     "name": "DairiConcepts LP",
-    "tier": "auto"
+    "question": null,
+    "tier": "auto",
+    "triage": null
   },
   {
     "city": "Bruce",
@@ -1155,7 +1275,9 @@
     "flags": [],
     "id": "dairiconcepts-lp-bruce",
     "name": "Dairiconcepts LP",
-    "tier": "auto"
+    "question": null,
+    "tier": "auto",
+    "triage": null
   },
   {
     "city": "Fond du Lac",
@@ -1169,7 +1291,9 @@
     "flags": [],
     "id": "dairy-farmers-of-america-inc",
     "name": "Dairy Farmers Of America Inc",
-    "tier": "auto"
+    "question": null,
+    "tier": "auto",
+    "triage": null
   },
   {
     "city": "Rudolph",
@@ -1194,7 +1318,9 @@
     "flags": [],
     "id": "dairy-state-cheese-llc",
     "name": "Wisconsin Dairy State Cheese Co, Inc",
-    "tier": "auto"
+    "question": null,
+    "tier": "auto",
+    "triage": null
   },
   {
     "city": "Blue Mounds",
@@ -1214,7 +1340,9 @@
     "flags": [],
     "id": "dairyfood-usa",
     "name": "Dairyfood USA",
-    "tier": "auto"
+    "question": null,
+    "tier": "auto",
+    "triage": null
   },
   {
     "city": "Brodhead",
@@ -1241,7 +1369,9 @@
     "flags": [],
     "id": "decatur-dairy-inc",
     "name": "Decatur Dairy, Inc.",
-    "tier": "auto"
+    "question": null,
+    "tier": "auto",
+    "triage": null
   },
   {
     "city": "Sheboygan",
@@ -1264,7 +1394,9 @@
     "flags": [],
     "id": "deer-creek-cheese",
     "name": "Deer Creek Cheese",
-    "tier": "auto"
+    "question": null,
+    "tier": "auto",
+    "triage": null
   },
   {
     "city": "Green Bay",
@@ -1278,7 +1410,9 @@
     "flags": [],
     "id": "dfa-green-bay",
     "name": "DFA Green Bay",
-    "tier": "auto"
+    "question": null,
+    "tier": "auto",
+    "triage": null
   },
   {
     "city": "Milwaukee",
@@ -1292,7 +1426,9 @@
     "flags": [],
     "id": "don-chamoy-ice-cream-shop",
     "name": "Don Chamoy Ice Cream Shop",
-    "tier": "auto"
+    "question": null,
+    "tier": "auto",
+    "triage": null
   },
   {
     "city": "Sister Bay",
@@ -1314,7 +1450,9 @@
     ],
     "id": "door-county-creamery",
     "name": "Door County Creamery",
-    "tier": "review"
+    "question": null,
+    "tier": "review",
+    "triage": "clear-upgrade"
   },
   {
     "city": "Sister Bay",
@@ -1328,7 +1466,9 @@
     "flags": [],
     "id": "door-county-ice-cream-factory",
     "name": "Door County Ice Cream Factory",
-    "tier": "auto"
+    "question": null,
+    "tier": "auto",
+    "triage": null
   },
   {
     "city": "Cross Plains",
@@ -1342,7 +1482,9 @@
     "flags": [],
     "id": "dreamfarm-llc",
     "name": "Dreamfarm, LLC",
-    "tier": "auto"
+    "question": null,
+    "tier": "auto",
+    "triage": null
   },
   {
     "city": "Marion",
@@ -1361,7 +1503,9 @@
     "flags": [],
     "id": "dupont-cheese-inc",
     "name": "Dupont Cheese, Inc.",
-    "tier": "auto"
+    "question": null,
+    "tier": "auto",
+    "triage": null
   },
   {
     "city": "Durand",
@@ -1388,7 +1532,9 @@
     ],
     "id": "eau-galle-cheese-factory-llc",
     "name": "Eau Galle Cheese Factory, LLC.",
-    "tier": "review"
+    "question": null,
+    "tier": "review",
+    "triage": "clear-upgrade"
   },
   {
     "city": "Monticello",
@@ -1415,7 +1561,9 @@
     "flags": [],
     "id": "edelweiss-creamery",
     "name": "Edelweiss Creamery",
-    "tier": "auto"
+    "question": null,
+    "tier": "auto",
+    "triage": null
   },
   {
     "city": "DeForest",
@@ -1429,7 +1577,9 @@
     "flags": [],
     "id": "ehlenbach-s-cheese-chalet",
     "name": "Ehlenbach's Cheese Chalet",
-    "tier": "auto"
+    "question": null,
+    "tier": "auto",
+    "triage": null
   },
   {
     "city": "Thorp",
@@ -1443,7 +1593,9 @@
     "flags": [],
     "id": "ej-dairy-marketing",
     "name": "Ej Dairy Marketing",
-    "tier": "auto"
+    "question": null,
+    "tier": "auto",
+    "triage": null
   },
   {
     "city": "Madison",
@@ -1457,7 +1609,9 @@
     "flags": [],
     "id": "elegant-foods-llc",
     "name": "Elegant Foods LLC",
-    "tier": "auto"
+    "question": null,
+    "tier": "auto",
+    "triage": null
   },
   {
     "city": "Ellsworth",
@@ -1480,7 +1634,9 @@
     "flags": [],
     "id": "ellsworth-cooperative-creamery",
     "name": "Ellsworth Cooperative Creamery",
-    "tier": "auto"
+    "question": null,
+    "tier": "auto",
+    "triage": null
   },
   {
     "city": "New London",
@@ -1502,7 +1658,9 @@
     ],
     "id": "ellsworth-cooperative-creamery-new-london",
     "name": "Ellsworth Cooperative Creamery - New London",
-    "tier": "review"
+    "question": null,
+    "tier": "review",
+    "triage": "clear-upgrade"
   },
   {
     "city": "Menomonie",
@@ -1524,10 +1682,12 @@
     ],
     "id": "ellsworth-menomonie-creamery-llc",
     "name": "Ellsworth Menomonie Creamery LLC",
-    "tier": "review"
+    "question": null,
+    "tier": "review",
+    "triage": "clear-upgrade"
   },
   {
-    "city": "Platteville",
+    "city": "Monroe",
     "classification": "creamery",
     "evidence": [
       {
@@ -1547,7 +1707,9 @@
     "flags": [],
     "id": "emmi-roth-usa",
     "name": "Emmi Roth USA",
-    "tier": "auto"
+    "question": null,
+    "tier": "auto",
+    "triage": null
   },
   {
     "city": "Thorp",
@@ -1561,7 +1723,9 @@
     "flags": [],
     "id": "fairway-dairy-ingredients-llc-attn-controller",
     "name": "Fairway Dairy & Ingredients, LLC ATTN: Controller",
-    "tier": "auto"
+    "question": null,
+    "tier": "auto",
+    "triage": null
   },
   {
     "city": "River Falls",
@@ -1583,7 +1747,9 @@
     ],
     "id": "falcon-creamery",
     "name": "Falcon Creamery",
-    "tier": "review"
+    "question": null,
+    "tier": "review",
+    "triage": "clear-upgrade"
   },
   {
     "city": "Kewaskum",
@@ -1597,7 +1763,9 @@
     "flags": [],
     "id": "family-dairies-usa",
     "name": "Family Dairies USA",
-    "tier": "auto"
+    "question": null,
+    "tier": "auto",
+    "triage": null
   },
   {
     "city": "Monticello",
@@ -1616,7 +1784,9 @@
     "flags": [],
     "id": "family-fresh-pack-llc",
     "name": "Family Fresh Pack LLC",
-    "tier": "auto"
+    "question": null,
+    "tier": "auto",
+    "triage": null
   },
   {
     "city": "Cedar Grove",
@@ -1630,7 +1800,9 @@
     "flags": [],
     "id": "farm-stapels-llc",
     "name": "Farm Stapels LLC",
-    "tier": "auto"
+    "question": null,
+    "tier": "auto",
+    "triage": null
   },
   {
     "city": "Dorchester",
@@ -1644,7 +1816,9 @@
     "flags": [],
     "id": "farmer-boy-creamery-llc",
     "name": "Farmer Boy Creamery LLC",
-    "tier": "auto"
+    "question": null,
+    "tier": "auto",
+    "triage": null
   },
   {
     "city": "Hayward",
@@ -1666,7 +1840,9 @@
     ],
     "id": "farmstead-creamery",
     "name": "Farmstead Creamery",
-    "tier": "review"
+    "question": null,
+    "tier": "review",
+    "triage": "clear-upgrade"
   },
   {
     "city": "Stevens Point",
@@ -1688,7 +1864,9 @@
     ],
     "id": "feltz-s-dairy-store",
     "name": "Feltz's Dairy Store",
-    "tier": "review"
+    "question": null,
+    "tier": "review",
+    "triage": "clear-upgrade"
   },
   {
     "city": "Germantown",
@@ -1708,10 +1886,12 @@
     "flags": [],
     "id": "first-choice-ingredients-inc",
     "name": "First Choice Ingredients, Inc",
-    "tier": "auto"
+    "question": null,
+    "tier": "auto",
+    "triage": null
   },
   {
-    "city": "Appleton",
+    "city": "Reedsburg",
     "classification": "creamery",
     "evidence": [
       {
@@ -1735,7 +1915,9 @@
     "flags": [],
     "id": "foremost-farms-usa-cooperative",
     "name": "Foremost Farms USA Cooperative",
-    "tier": "auto"
+    "question": null,
+    "tier": "auto",
+    "triage": null
   },
   {
     "city": "South Wayne",
@@ -1760,7 +1942,9 @@
     "flags": [],
     "id": "forgotten-valley-cheese",
     "name": "Valley View Cheese Cooperative",
-    "tier": "auto"
+    "question": null,
+    "tier": "auto",
+    "triage": null
   },
   {
     "city": "Greenwood",
@@ -1780,7 +1964,9 @@
     "flags": [],
     "id": "freedom-warehousing-inc",
     "name": "Freedom Warehousing, Inc.",
-    "tier": "auto"
+    "question": null,
+    "tier": "auto",
+    "triage": null
   },
   {
     "city": "Green Bay",
@@ -1794,7 +1980,9 @@
     "flags": [],
     "id": "fromage-spa-llc",
     "name": "Fromage Spa, LLC",
-    "tier": "auto"
+    "question": null,
+    "tier": "auto",
+    "triage": null
   },
   {
     "city": "Reedsburg",
@@ -1821,7 +2009,9 @@
     ],
     "id": "g-r-foods-inc",
     "name": "G&R Foods, Inc",
-    "tier": "review"
+    "question": null,
+    "tier": "review",
+    "triage": "clear-keep"
   },
   {
     "city": "Neenah",
@@ -1835,7 +2025,9 @@
     "flags": [],
     "id": "galloway-co",
     "name": "Galloway Co",
-    "tier": "auto"
+    "question": null,
+    "tier": "auto",
+    "triage": null
   },
   {
     "city": "Marshfield",
@@ -1849,7 +2041,9 @@
     "flags": [],
     "id": "gardner-s-wisconsin-cheese-llc",
     "name": "Gardner's Wisconsin Cheese, LLC",
-    "tier": "auto"
+    "question": null,
+    "tier": "auto",
+    "triage": null
   },
   {
     "city": "Germantown",
@@ -1863,7 +2057,9 @@
     "flags": [],
     "id": "gehl-foods",
     "name": "Gehl Foods",
-    "tier": "auto"
+    "question": null,
+    "tier": "auto",
+    "triage": null
   },
   {
     "city": "Sheboygan Falls",
@@ -1882,7 +2078,9 @@
     "flags": [],
     "id": "gibbsville-cheese-company-inc",
     "name": "Gibbsville Cheese Company, Inc.",
-    "tier": "auto"
+    "question": null,
+    "tier": "auto",
+    "triage": null
   },
   {
     "city": "Cuba City",
@@ -1901,7 +2099,9 @@
     "flags": [],
     "id": "gile-cheese-llc",
     "name": "Gile Cheese, LLC",
-    "tier": "auto"
+    "question": null,
+    "tier": "auto",
+    "triage": null
   },
   {
     "city": "Gilman",
@@ -1928,7 +2128,9 @@
     ],
     "id": "gilman-cheese-corporation",
     "name": "Gilman Cheese Corporation",
-    "tier": "review"
+    "question": null,
+    "tier": "review",
+    "triage": "clear-upgrade"
   },
   {
     "city": "Linden",
@@ -1950,7 +2152,9 @@
     ],
     "id": "glacier-point-cheese",
     "name": "Glacier Point Cheese",
-    "tier": "review"
+    "question": null,
+    "tier": "review",
+    "triage": "clear-upgrade"
   },
   {
     "city": "Burlington",
@@ -1972,10 +2176,12 @@
     ],
     "id": "glas-all-naturals",
     "name": "Glas All Naturals",
-    "tier": "review"
+    "question": null,
+    "tier": "review",
+    "triage": "clear-upgrade"
   },
   {
-    "city": "Fond du Lac",
+    "city": "Brownsville",
     "classification": "creamery",
     "evidence": [
       {
@@ -1991,7 +2197,9 @@
     "flags": [],
     "id": "grande-cheese-company",
     "name": "Grande Cheese Company",
-    "tier": "auto"
+    "question": null,
+    "tier": "auto",
+    "triage": null
   },
   {
     "city": "Greenwood",
@@ -2010,7 +2218,9 @@
     "flags": [],
     "id": "grassland-dairy-products-inc",
     "name": "Grassland Dairy Products, Inc.",
-    "tier": "auto"
+    "question": null,
+    "tier": "auto",
+    "triage": null
   },
   {
     "city": "Wausau",
@@ -2031,7 +2241,9 @@
     ],
     "id": "great-lakes-cheese-company-inc",
     "name": "Great Lakes Cheese Company, Inc.",
-    "tier": "review"
+    "question": "no web research on file: does it sell cheese under its own name?",
+    "tier": "review",
+    "triage": "needs-eye"
   },
   {
     "city": "La Crosse",
@@ -2053,7 +2265,9 @@
     ],
     "id": "great-lakes-cheese-of-la-crosse",
     "name": "Great Lakes Cheese Of La Crosse",
-    "tier": "review"
+    "question": null,
+    "tier": "review",
+    "triage": "clear-upgrade"
   },
   {
     "city": "Plymouth",
@@ -2067,7 +2281,9 @@
     "flags": [],
     "id": "great-lakes-cheese-of-wisconsin-inc",
     "name": "Great Lakes Cheese Of Wisconsin Inc.",
-    "tier": "auto"
+    "question": null,
+    "tier": "auto",
+    "triage": null
   },
   {
     "city": "Edgar",
@@ -2092,7 +2308,9 @@
     "flags": [],
     "id": "harmony-cheese",
     "name": "Anderson International Foods",
-    "tier": "auto"
+    "question": null,
+    "tier": "auto",
+    "triage": null
   },
   {
     "city": "Athens",
@@ -2111,7 +2329,9 @@
     "flags": [],
     "id": "harmony-cheese-llc-athens-plant",
     "name": "Harmony Cheese",
-    "tier": "auto"
+    "question": null,
+    "tier": "auto",
+    "triage": null
   },
   {
     "city": "Barron",
@@ -2138,7 +2358,9 @@
     ],
     "id": "heartisan-foods",
     "name": "Heartisan Foods",
-    "tier": "review"
+    "question": null,
+    "tier": "review",
+    "triage": "clear-upgrade"
   },
   {
     "city": "Kiel",
@@ -2165,7 +2387,9 @@
     "flags": [],
     "id": "henning-cheese-inc",
     "name": "Henning Cheese, Inc.",
-    "tier": "auto"
+    "question": null,
+    "tier": "auto",
+    "triage": null
   },
   {
     "city": "Westby",
@@ -2192,7 +2416,9 @@
     ],
     "id": "hidden-springs-creamery",
     "name": "Hidden Springs Creamery",
-    "tier": "review"
+    "question": null,
+    "tier": "review",
+    "triage": "clear-upgrade"
   },
   {
     "city": "Walworth",
@@ -2211,7 +2437,9 @@
     "flags": [],
     "id": "highfield-farm-creamery",
     "name": "Highfield Farm Creamery",
-    "tier": "auto"
+    "question": null,
+    "tier": "auto",
+    "triage": null
   },
   {
     "city": "East Troy",
@@ -2234,7 +2462,9 @@
     "flags": [],
     "id": "hill-valley-dairy",
     "name": "Hill Valley Dairy",
-    "tier": "auto"
+    "question": null,
+    "tier": "auto",
+    "triage": null
   },
   {
     "city": "Conover",
@@ -2248,7 +2478,9 @@
     "flags": [],
     "id": "hillbilly-hollow",
     "name": "Hillbilly Hollow",
-    "tier": "auto"
+    "question": null,
+    "tier": "auto",
+    "triage": null
   },
   {
     "city": "Woodville",
@@ -2262,7 +2494,9 @@
     "flags": [],
     "id": "hilltop-dairy",
     "name": "Hilltop Dairy",
-    "tier": "auto"
+    "question": null,
+    "tier": "auto",
+    "triage": null
   },
   {
     "city": "Fort Atkinson",
@@ -2285,7 +2519,9 @@
     "flags": [],
     "id": "hoard-s-dairymen-farm-creamery",
     "name": "Hoard's Dairymen Farm Creamery",
-    "tier": "auto"
+    "question": null,
+    "tier": "auto",
+    "triage": null
   },
   {
     "city": "Holmen",
@@ -2305,7 +2541,9 @@
     "flags": [],
     "id": "holmen-cheese-llc",
     "name": "Holmen Cheese, LLC",
-    "tier": "auto"
+    "question": null,
+    "tier": "auto",
+    "triage": null
   },
   {
     "city": "Sheboygan Fls",
@@ -2319,7 +2557,9 @@
     "flags": [],
     "id": "homestead-cheese-processors-llc",
     "name": "Homestead Cheese Processors, LLC",
-    "tier": "auto"
+    "question": null,
+    "tier": "auto",
+    "triage": null
   },
   {
     "city": "West Bend",
@@ -2333,7 +2573,9 @@
     "flags": [],
     "id": "honey-grove-ice-cream-co-llc",
     "name": "Honey Grove Ice Cream Co., LLC",
-    "tier": "auto"
+    "question": null,
+    "tier": "auto",
+    "triage": null
   },
   {
     "city": "Mineral Point",
@@ -2360,7 +2602,9 @@
     "flags": [],
     "id": "hook-s-cheese-company-inc",
     "name": "Hook's Cheese Company, Inc.",
-    "tier": "auto"
+    "question": null,
+    "tier": "auto",
+    "triage": null
   },
   {
     "city": "Neenah",
@@ -2374,7 +2618,9 @@
     "flags": [],
     "id": "horseshoe-beverage-company-llc",
     "name": "Horseshoe Beverage Company LLC",
-    "tier": "auto"
+    "question": null,
+    "tier": "auto",
+    "triage": null
   },
   {
     "city": "Fall Creek",
@@ -2396,7 +2642,9 @@
     ],
     "id": "imperia-foods-fall-creek",
     "name": "Imperia Foods - Fall Creek",
-    "tier": "review"
+    "question": null,
+    "tier": "review",
+    "triage": "clear-upgrade"
   },
   {
     "city": "Kaukauna",
@@ -2423,7 +2671,9 @@
     ],
     "id": "integrity-cheese-packaging-of-wi",
     "name": "Integrity Cheese Packaging of WI",
-    "tier": "review"
+    "question": null,
+    "tier": "review",
+    "triage": "clear-keep"
   },
   {
     "city": "Abbotsford",
@@ -2437,7 +2687,9 @@
     "flags": [],
     "id": "j-l-hawkeye-dairy-store",
     "name": "J & L Hawkeye Dairy Store",
-    "tier": "auto"
+    "question": null,
+    "tier": "auto",
+    "triage": null
   },
   {
     "city": "Saukville",
@@ -2457,7 +2709,9 @@
     "flags": [],
     "id": "jeneil-biotech-inc",
     "name": "JENEIL BIOTECH, INC.",
-    "tier": "auto"
+    "question": null,
+    "tier": "auto",
+    "triage": null
   },
   {
     "city": "Waterloo",
@@ -2484,7 +2738,9 @@
     ],
     "id": "jlm-manufacturing-llc",
     "name": "JLM Manufacturing LLC",
-    "tier": "review"
+    "question": "a consumer brand, but no cheese on its licence: is it a maker, or a packer and seller of others' cheese?",
+    "tier": "review",
+    "triage": "needs-eye"
   },
   {
     "city": "Marinette",
@@ -2498,7 +2754,9 @@
     "flags": [],
     "id": "joe-s-cheese-house-inc",
     "name": "Joe's Cheese House, Inc.",
-    "tier": "auto"
+    "question": null,
+    "tier": "auto",
+    "triage": null
   },
   {
     "city": "Juda",
@@ -2512,7 +2770,9 @@
     "flags": [],
     "id": "juda-tank-wash-llc",
     "name": "Juda Tank Wash LLC",
-    "tier": "auto"
+    "question": null,
+    "tier": "auto",
+    "triage": null
   },
   {
     "city": "Fond du Lac",
@@ -2526,7 +2786,9 @@
     "flags": [],
     "id": "kelley-country-creamery-llc",
     "name": "Kelley Country Creamery LLC",
-    "tier": "auto"
+    "question": null,
+    "tier": "auto",
+    "triage": null
   },
   {
     "city": "Rothschild",
@@ -2540,7 +2802,9 @@
     "flags": [],
     "id": "kerry",
     "name": "Kerry",
-    "tier": "auto"
+    "question": null,
+    "tier": "auto",
+    "triage": null
   },
   {
     "city": "Jackson",
@@ -2554,7 +2818,9 @@
     "flags": [],
     "id": "kerry-ingredients",
     "name": "Kerry Ingredients",
-    "tier": "auto"
+    "question": null,
+    "tier": "auto",
+    "triage": null
   },
   {
     "city": "Bethlehem",
@@ -2581,7 +2847,9 @@
     ],
     "id": "keystone-farms-cheese",
     "name": "Keystone Farms Cheese",
-    "tier": "review"
+    "question": "a consumer brand, but no cheese on its licence: is it a maker, or a packer and seller of others' cheese?",
+    "tier": "review",
+    "triage": "needs-eye"
   },
   {
     "city": "Clintonville",
@@ -2603,7 +2871,9 @@
     ],
     "id": "kickaas-llc-or-the-cheese-people-or-stamper-cheese",
     "name": "Kickaas LLC or The Cheese People or Stamper Cheese",
-    "tier": "review"
+    "question": "the research found a brand with less than high confidence: check the link",
+    "tier": "review",
+    "triage": "needs-eye"
   },
   {
     "city": "Plover",
@@ -2617,7 +2887,9 @@
     "flags": [],
     "id": "king-cone-llc",
     "name": "King Cone LLC",
-    "tier": "auto"
+    "question": null,
+    "tier": "auto",
+    "triage": null
   },
   {
     "city": "Cambria",
@@ -2646,7 +2918,9 @@
     "flags": [],
     "id": "kingston-cheese-cooperative",
     "name": "Kingston Cheese Co-op",
-    "tier": "auto"
+    "question": null,
+    "tier": "auto",
+    "triage": null
   },
   {
     "city": "Green Bay",
@@ -2660,7 +2934,9 @@
     "flags": [],
     "id": "kitchen-fresh-foods-llc",
     "name": "Kitchen Fresh Foods LLC",
-    "tier": "auto"
+    "question": null,
+    "tier": "auto",
+    "triage": null
   },
   {
     "city": "New Auburn",
@@ -2674,7 +2950,9 @@
     "flags": [],
     "id": "klemish-creamery-llc",
     "name": "Klemish Creamery, LLC",
-    "tier": "auto"
+    "question": null,
+    "tier": "auto",
+    "triage": null
   },
   {
     "city": "Monroe",
@@ -2701,7 +2979,9 @@
     "flags": [],
     "id": "klondike-cheese-company",
     "name": "Klondike Cheese Company",
-    "tier": "auto"
+    "question": null,
+    "tier": "auto",
+    "triage": null
   },
   {
     "city": "Oconomowoc",
@@ -2720,7 +3000,9 @@
     "flags": [],
     "id": "koepke-farms-inc",
     "name": "Koepke Farms, Inc",
-    "tier": "auto"
+    "question": null,
+    "tier": "auto",
+    "triage": null
   },
   {
     "city": "Watertown",
@@ -2739,7 +3021,9 @@
     "flags": [],
     "id": "kraemer-wisconsin-cheese-ltd",
     "name": "Kraemer Wisconsin Cheese Ltd",
-    "tier": "auto"
+    "question": null,
+    "tier": "auto",
+    "triage": null
   },
   {
     "city": "Beaver Dam",
@@ -2766,7 +3050,9 @@
     ],
     "id": "kraft-heinz-foods-company",
     "name": "Kraft Heinz Foods Company",
-    "tier": "review"
+    "question": null,
+    "tier": "review",
+    "triage": "clear-upgrade"
   },
   {
     "city": "La Crosse",
@@ -2780,7 +3066,9 @@
     "flags": [],
     "id": "kwik-trip-dairy",
     "name": "Kwik Trip Dairy",
-    "tier": "auto"
+    "question": null,
+    "tier": "auto",
+    "triage": null
   },
   {
     "city": "Monroe",
@@ -2807,7 +3095,9 @@
     ],
     "id": "la-vaquita-inc",
     "name": "La Vaquita, Inc",
-    "tier": "review"
+    "question": null,
+    "tier": "review",
+    "triage": "clear-upgrade"
   },
   {
     "city": "Greenleaf",
@@ -2826,7 +3116,9 @@
     "flags": [],
     "id": "laack-brothers-cheese-company",
     "name": "Laack Brothers Cheese Company",
-    "tier": "auto"
+    "question": null,
+    "tier": "auto",
+    "triage": null
   },
   {
     "city": "Malone",
@@ -2859,7 +3151,9 @@
     "flags": [],
     "id": "laclare-creamery-llc",
     "name": "LaClare Family Creamery",
-    "tier": "auto"
+    "question": null,
+    "tier": "auto",
+    "triage": null
   },
   {
     "city": "Wausau",
@@ -2886,7 +3180,9 @@
     ],
     "id": "lactalis-heritage-dairy-inc",
     "name": "Lactalis Heritage Dairy, Inc.",
-    "tier": "review"
+    "question": null,
+    "tier": "review",
+    "triage": "clear-upgrade"
   },
   {
     "city": "Buffalo",
@@ -2905,7 +3201,9 @@
     "flags": [],
     "id": "lactalis-usa-inc",
     "name": "Lactalis USA, Inc.",
-    "tier": "auto"
+    "question": null,
+    "tier": "auto",
+    "triage": null
   },
   {
     "city": "Belmont",
@@ -2932,7 +3230,9 @@
     ],
     "id": "lactalis-usa-inc-belmont",
     "name": "Lactalis USA, Inc.",
-    "tier": "review"
+    "question": null,
+    "tier": "review",
+    "triage": "clear-upgrade"
   },
   {
     "city": "Merrill",
@@ -2954,7 +3254,9 @@
     ],
     "id": "lactalis-usa-inc-merrill",
     "name": "Lactalis USA, Inc.",
-    "tier": "review"
+    "question": null,
+    "tier": "review",
+    "triage": "clear-upgrade"
   },
   {
     "city": "Stanley",
@@ -2981,7 +3283,9 @@
     "flags": [],
     "id": "lagrander-s-hillside-dairy-inc",
     "name": "LaGrander's Hillside Dairy, Inc.",
-    "tier": "auto"
+    "question": null,
+    "tier": "auto",
+    "triage": null
   },
   {
     "city": "Turtle Lake",
@@ -3010,7 +3314,9 @@
     "flags": [],
     "id": "lake-country-dairy-inc",
     "name": "Schuman Cheese, Inc.",
-    "tier": "auto"
+    "question": null,
+    "tier": "auto",
+    "triage": null
   },
   {
     "city": "Appleton",
@@ -3037,10 +3343,12 @@
     ],
     "id": "lamers-dairy-inc",
     "name": "Lamers Dairy, Inc.",
-    "tier": "review"
+    "question": "a consumer brand, but no cheese on its licence: is it a maker, or a packer and seller of others' cheese?",
+    "tier": "review",
+    "triage": "needs-eye"
   },
   {
-    "city": "Spencer",
+    "city": "Hillsboro",
     "classification": "commodity",
     "evidence": [
       {
@@ -3068,7 +3376,9 @@
     ],
     "id": "land-o-lakes-cheese-division",
     "name": "Land O Lakes - Cheese Division",
-    "tier": "review"
+    "question": null,
+    "tier": "review",
+    "triage": "clear-upgrade"
   },
   {
     "city": "Belleville",
@@ -3091,7 +3401,9 @@
     "flags": [],
     "id": "landmark-creamery-llc",
     "name": "Landmark Creamery LLC",
-    "tier": "auto"
+    "question": null,
+    "tier": "auto",
+    "triage": null
   },
   {
     "city": "Waukesha",
@@ -3105,7 +3417,9 @@
     "flags": [],
     "id": "lifeway-foods-inc",
     "name": "Lifeway Foods, Inc.",
-    "tier": "auto"
+    "question": null,
+    "tier": "auto",
+    "triage": null
   },
   {
     "city": "Stevens Point",
@@ -3125,7 +3439,9 @@
     "flags": [],
     "id": "lineage-logistics",
     "name": "Lineage Logistics",
-    "tier": "auto"
+    "question": null,
+    "tier": "auto",
+    "triage": null
   },
   {
     "city": "Hudson",
@@ -3139,7 +3455,9 @@
     "flags": [],
     "id": "lotus-creamery-llc",
     "name": "Lotus Creamery LLC",
-    "tier": "auto"
+    "question": null,
+    "tier": "auto",
+    "triage": null
   },
   {
     "city": "Grantsburg",
@@ -3153,7 +3471,9 @@
     "flags": [],
     "id": "lovetree-farmstead-cheese",
     "name": "LoveTree Farmstead Cheese",
-    "tier": "auto"
+    "question": null,
+    "tier": "auto",
+    "triage": null
   },
   {
     "city": "New Glarus",
@@ -3167,7 +3487,9 @@
     "flags": [],
     "id": "lsi",
     "name": "LSI",
-    "tier": "auto"
+    "question": null,
+    "tier": "auto",
+    "triage": null
   },
   {
     "city": "Granton",
@@ -3190,7 +3512,9 @@
     "flags": [],
     "id": "lynn-dairy-inc",
     "name": "Lynn Dairy, Inc.",
-    "tier": "auto"
+    "question": null,
+    "tier": "auto",
+    "triage": null
   },
   {
     "city": "Granton",
@@ -3204,7 +3528,9 @@
     "flags": [],
     "id": "lynn-proteins-inc",
     "name": "Lynn Proteins, Inc.",
-    "tier": "auto"
+    "question": null,
+    "tier": "auto",
+    "triage": null
   },
   {
     "city": "Jefferson",
@@ -3226,7 +3552,9 @@
     ],
     "id": "maggie-s-farm-llc",
     "name": "Maggie's Farm LLC",
-    "tier": "review"
+    "question": "the research did not settle whether it sells under its own name",
+    "tier": "review",
+    "triage": "needs-eye"
   },
   {
     "city": "Appleton",
@@ -3245,7 +3573,9 @@
     "flags": [],
     "id": "malcore-foods",
     "name": "Malcore Foods",
-    "tier": "auto"
+    "question": null,
+    "tier": "auto",
+    "triage": null
   },
   {
     "city": "Milladore",
@@ -3272,7 +3602,9 @@
     ],
     "id": "maple-grove-cheese-inc",
     "name": "Maple Grove Cheese, Inc.",
-    "tier": "review"
+    "question": null,
+    "tier": "review",
+    "triage": "clear-upgrade"
   },
   {
     "city": "Medford",
@@ -3286,7 +3618,9 @@
     "flags": [],
     "id": "maple-island-inc",
     "name": "Maple Island, Inc.",
-    "tier": "auto"
+    "question": null,
+    "tier": "auto",
+    "triage": null
   },
   {
     "city": "Monroe",
@@ -3309,7 +3643,9 @@
     "flags": [],
     "id": "maple-leaf-cheese-co",
     "name": "Maple Leaf Cheese Co",
-    "tier": "auto"
+    "question": null,
+    "tier": "auto",
+    "triage": null
   },
   {
     "city": "Juda",
@@ -3323,7 +3659,9 @@
     "flags": [],
     "id": "maple-leaf-cheese-store-llc",
     "name": "Maple Leaf Cheese Store LLC",
-    "tier": "auto"
+    "question": null,
+    "tier": "auto",
+    "triage": null
   },
   {
     "city": "Monroe",
@@ -3337,7 +3675,9 @@
     "flags": [],
     "id": "maple-leaf-sales-inc",
     "name": "Maple Leaf Sales, Inc.",
-    "tier": "auto"
+    "question": null,
+    "tier": "auto",
+    "triage": null
   },
   {
     "city": "Marathon",
@@ -3351,7 +3691,9 @@
     "flags": [],
     "id": "marathon-cheese-corporation",
     "name": "Marathon Cheese Corporation",
-    "tier": "auto"
+    "question": null,
+    "tier": "auto",
+    "triage": null
   },
   {
     "city": "Thorp",
@@ -3384,7 +3726,9 @@
     "flags": [],
     "id": "marieke-gouda",
     "name": "Hollands Family Cheese - Marieke Gouda",
-    "tier": "auto"
+    "question": null,
+    "tier": "auto",
+    "triage": null
   },
   {
     "city": "Durand",
@@ -3398,7 +3742,9 @@
     "flags": [],
     "id": "marron-foods",
     "name": "Marron Foods",
-    "tier": "auto"
+    "question": null,
+    "tier": "auto",
+    "triage": null
   },
   {
     "city": "Plymouth",
@@ -3429,7 +3775,9 @@
     ],
     "id": "masters-gallery-foods-inc",
     "name": "Masters Gallery Foods, Inc.",
-    "tier": "review"
+    "question": null,
+    "tier": "review",
+    "triage": "clear-keep"
   },
   {
     "city": "Owen",
@@ -3443,7 +3791,9 @@
     "flags": [],
     "id": "mauel-s-dairy-inc",
     "name": "Mauel's Dairy Inc.",
-    "tier": "auto"
+    "question": null,
+    "tier": "auto",
+    "triage": null
   },
   {
     "city": "Hill Point",
@@ -3470,7 +3820,9 @@
     ],
     "id": "mccluskey-brothers",
     "name": "McCluskey Brothers",
-    "tier": "review"
+    "question": "a consumer brand, but no cheese on its licence: is it a maker, or a packer and seller of others' cheese?",
+    "tier": "review",
+    "triage": "needs-eye"
   },
   {
     "city": "Muscoda",
@@ -3497,7 +3849,9 @@
     "flags": [],
     "id": "meister-cheese-co-llc",
     "name": "Meister Cheese Co LLC",
-    "tier": "auto"
+    "question": null,
+    "tier": "auto",
+    "triage": null
   },
   {
     "city": "Darlington",
@@ -3518,7 +3872,9 @@
     ],
     "id": "mexican-cheese-producers",
     "name": "Mexican Cheese Producers",
-    "tier": "review"
+    "question": "no web research on file: does it sell cheese under its own name?",
+    "tier": "review",
+    "triage": "needs-eye"
   },
   {
     "city": "Tomah",
@@ -3532,7 +3888,9 @@
     "flags": [],
     "id": "mhf-opco-llc",
     "name": "MHF Opco, LLC",
-    "tier": "auto"
+    "question": null,
+    "tier": "auto",
+    "triage": null
   },
   {
     "city": "Sheboygan",
@@ -3546,7 +3904,9 @@
     "flags": [],
     "id": "miesfeld-s-triangle-market-llc",
     "name": "Miesfeld's Triangle Market, LLC",
-    "tier": "auto"
+    "question": null,
+    "tier": "auto",
+    "triage": null
   },
   {
     "city": "Mazomanie",
@@ -3560,7 +3920,9 @@
     "flags": [],
     "id": "mike-s-mix-llc",
     "name": "Mike's Mix, LLC",
-    "tier": "auto"
+    "question": null,
+    "tier": "auto",
+    "triage": null
   },
   {
     "city": "Fond du Lac",
@@ -3581,7 +3943,9 @@
     ],
     "id": "milk-specialties-global-actus-nutrition",
     "name": "Milk Specialties Global, Actus Nutrition",
-    "tier": "review"
+    "question": "no web research on file: does it sell cheese under its own name?",
+    "tier": "review",
+    "triage": "needs-eye"
   },
   {
     "city": "De Pere",
@@ -3601,7 +3965,9 @@
     "flags": [],
     "id": "morning-glory-de-pere-llc",
     "name": "Morning Glory De Pere, LLC",
-    "tier": "auto"
+    "question": null,
+    "tier": "auto",
+    "triage": null
   },
   {
     "city": "Mosinee",
@@ -3615,7 +3981,9 @@
     "flags": [],
     "id": "mosinee-cold-storage-inc",
     "name": "Mosinee Cold Storage, Inc.",
-    "tier": "auto"
+    "question": null,
+    "tier": "auto",
+    "triage": null
   },
   {
     "city": "Platteville",
@@ -3637,7 +4005,9 @@
     ],
     "id": "moundview-dairy",
     "name": "Moundview Dairy",
-    "tier": "review"
+    "question": "the research did not settle whether it sells under its own name",
+    "tier": "review",
+    "triage": "needs-eye"
   },
   {
     "city": "Windsor",
@@ -3651,7 +4021,9 @@
     "flags": [],
     "id": "mousehouse-cheesehaus",
     "name": "Mousehouse Cheesehaus",
-    "tier": "auto"
+    "question": null,
+    "tier": "auto",
+    "triage": null
   },
   {
     "city": "Watertown",
@@ -3665,7 +4037,9 @@
     "flags": [],
     "id": "mullen-s-dairy-bar",
     "name": "Mullen's Dairy Bar",
-    "tier": "auto"
+    "question": null,
+    "tier": "auto",
+    "triage": null
   },
   {
     "city": "Mosinee",
@@ -3684,7 +4058,9 @@
     "flags": [],
     "id": "mullins-cheese-inc",
     "name": "Mullins Cheese, Inc.",
-    "tier": "auto"
+    "question": null,
+    "tier": "auto",
+    "triage": null
   },
   {
     "city": "Muscoda",
@@ -3698,7 +4074,9 @@
     "flags": [],
     "id": "muscoda-protein-products",
     "name": "Muscoda Protein Products",
-    "tier": "auto"
+    "question": null,
+    "tier": "auto",
+    "triage": null
   },
   {
     "city": "Fond du Lac",
@@ -3712,7 +4090,9 @@
     "flags": [],
     "id": "n-f-o-eastern-wis-dairy-office",
     "name": "N F O Eastern Wis Dairy Office",
-    "tier": "auto"
+    "question": null,
+    "tier": "auto",
+    "triage": null
   },
   {
     "city": "Marshfield",
@@ -3739,7 +4119,9 @@
     "flags": [],
     "id": "nasonville-dairy-inc",
     "name": "Nasonville Dairy, Inc.",
-    "tier": "auto"
+    "question": null,
+    "tier": "auto",
+    "triage": null
   },
   {
     "city": "Curtiss",
@@ -3761,7 +4143,9 @@
     ],
     "id": "nasonville-mail-order",
     "name": "Nasonville Mail Order",
-    "tier": "review"
+    "question": null,
+    "tier": "review",
+    "triage": "clear-upgrade"
   },
   {
     "city": "Waterford",
@@ -3775,7 +4159,9 @@
     "flags": [],
     "id": "noble-brothers-waterford-creamery",
     "name": "Noble Brothers Waterford Creamery",
-    "tier": "auto"
+    "question": null,
+    "tier": "auto",
+    "triage": null
   },
   {
     "city": "Westby",
@@ -3798,7 +4184,9 @@
     "flags": [],
     "id": "nordic-creamery",
     "name": "Nordic Creamery",
-    "tier": "auto"
+    "question": null,
+    "tier": "auto",
+    "triage": null
   },
   {
     "city": "Verona",
@@ -3825,7 +4213,9 @@
     ],
     "id": "northwoods-cheese-company-llc",
     "name": "Northwoods Cheese Company, LLC",
-    "tier": "review"
+    "question": "a consumer brand, but no cheese on its licence: is it a maker, or a packer and seller of others' cheese?",
+    "tier": "review",
+    "triage": "needs-eye"
   },
   {
     "city": "DePere",
@@ -3852,7 +4242,9 @@
     ],
     "id": "novak-s-cheese-of-wisconsin-inc",
     "name": "Novak's Cheese of Wisconsin, Inc.",
-    "tier": "review"
+    "question": null,
+    "tier": "review",
+    "triage": "clear-keep"
   },
   {
     "city": "Clintonville",
@@ -3871,7 +4263,9 @@
     "flags": [],
     "id": "oak-grove-dairy-inc",
     "name": "Oak Grove Dairy, Inc.",
-    "tier": "auto"
+    "question": null,
+    "tier": "auto",
+    "triage": null
   },
   {
     "city": "Boyceville",
@@ -3885,7 +4279,9 @@
     "flags": [],
     "id": "ohly-americas",
     "name": "Ohly Americas",
-    "tier": "auto"
+    "question": null,
+    "tier": "auto",
+    "triage": null
   },
   {
     "city": "Cashton",
@@ -3899,7 +4295,9 @@
     "flags": [],
     "id": "old-country-cheese",
     "name": "Old Country Cheese",
-    "tier": "auto"
+    "question": null,
+    "tier": "auto",
+    "triage": null
   },
   {
     "city": "Cashton",
@@ -3921,7 +4319,9 @@
     ],
     "id": "old-country-farms-co-op",
     "name": "Old Country Farms Co-op",
-    "tier": "review"
+    "question": null,
+    "tier": "review",
+    "triage": "clear-upgrade"
   },
   {
     "city": "Mayville",
@@ -3943,7 +4343,9 @@
     ],
     "id": "old-fashioned-cheese-mayville-cheese",
     "name": "Old Fashioned Cheese, Mayville Cheese",
-    "tier": "review"
+    "question": null,
+    "tier": "review",
+    "triage": "clear-upgrade"
   },
   {
     "city": "Sheboygan",
@@ -3957,7 +4359,9 @@
     "flags": [],
     "id": "old-wisconsin-sausage",
     "name": "Old Wisconsin Sausage",
-    "tier": "auto"
+    "question": null,
+    "tier": "auto",
+    "triage": null
   },
   {
     "city": "Sheboygan",
@@ -3977,7 +4381,9 @@
     "flags": [],
     "id": "old-world-creamery-llc",
     "name": "Old World Creamery LLC",
-    "tier": "auto"
+    "question": null,
+    "tier": "auto",
+    "triage": null
   },
   {
     "city": "Chippewa Falls",
@@ -3991,10 +4397,12 @@
     "flags": [],
     "id": "olsons-ice-cream",
     "name": "Olsons Ice Cream",
-    "tier": "auto"
+    "question": null,
+    "tier": "auto",
+    "triage": null
   },
   {
-    "city": "Chaseburg",
+    "city": "Cashton",
     "classification": "creamery",
     "evidence": [
       {
@@ -4020,7 +4428,9 @@
     "flags": [],
     "id": "organic-valley-chaseburg",
     "name": "CROPP Cooperative/Organic Valley",
-    "tier": "auto"
+    "question": null,
+    "tier": "auto",
+    "triage": null
   },
   {
     "city": "Hilbert",
@@ -4039,7 +4449,9 @@
     "flags": [],
     "id": "ornua-ingredients-north-america",
     "name": "Ornua Ingredients North America",
-    "tier": "auto"
+    "question": null,
+    "tier": "auto",
+    "triage": null
   },
   {
     "city": "Whitehall",
@@ -4059,7 +4471,9 @@
     "flags": [],
     "id": "ornua-ingredients-north-america-whitehall-east",
     "name": "Ornua Ingredients North America - Whitehall East",
-    "tier": "auto"
+    "question": null,
+    "tier": "auto",
+    "triage": null
   },
   {
     "city": "Oshkosh",
@@ -4080,7 +4494,9 @@
     ],
     "id": "oshkosh-storage-company",
     "name": "Oshkosh Cheese Sales",
-    "tier": "review"
+    "question": "no web research on file: does it sell cheese under its own name?",
+    "tier": "review",
+    "triage": "needs-eye"
   },
   {
     "city": "Campbellsport",
@@ -4094,7 +4510,9 @@
     "flags": [],
     "id": "ottery-brothers-llc",
     "name": "Ottery Brothers, LLC",
-    "tier": "auto"
+    "question": null,
+    "tier": "auto",
+    "triage": null
   },
   {
     "city": "Milwaukee",
@@ -4108,7 +4526,9 @@
     "flags": [],
     "id": "outpost-natural-foods",
     "name": "Outpost Natural Foods",
-    "tier": "auto"
+    "question": null,
+    "tier": "auto",
+    "triage": null
   },
   {
     "city": "Hager City",
@@ -4122,7 +4542,9 @@
     "flags": [],
     "id": "oxheart-farm-llc",
     "name": "Oxheart Farm LLC",
-    "tier": "auto"
+    "question": null,
+    "tier": "auto",
+    "triage": null
   },
   {
     "city": "Pawleys Island",
@@ -4141,7 +4563,9 @@
     "flags": [],
     "id": "palmetto-cheese",
     "name": "Palmetto Cheese",
-    "tier": "auto"
+    "question": null,
+    "tier": "auto",
+    "triage": null
   },
   {
     "city": "Mechanicsburg",
@@ -4168,7 +4592,9 @@
     ],
     "id": "panos-brands",
     "name": "PANOS Brands",
-    "tier": "review"
+    "question": "a consumer brand, but no cheese on its licence: is it a maker, or a packer and seller of others' cheese?",
+    "tier": "review",
+    "triage": "needs-eye"
   },
   {
     "city": "Cashton",
@@ -4187,7 +4613,9 @@
     "flags": [],
     "id": "pasture-pride-cheese-llc",
     "name": "Pasture Pride Cheese, LLC",
-    "tier": "auto"
+    "question": null,
+    "tier": "auto",
+    "triage": null
   },
   {
     "city": "Blanchardville",
@@ -4201,7 +4629,9 @@
     "flags": [],
     "id": "pecatonica-packaging-storage",
     "name": "Pecatonica Packaging & Storage",
-    "tier": "auto"
+    "question": null,
+    "tier": "auto",
+    "triage": null
   },
   {
     "city": "Crivitz",
@@ -4215,7 +4645,9 @@
     "flags": [],
     "id": "pelkin-s-smokey-meat-market-llc",
     "name": "Pelkin's Smokey Meat Market, LLC",
-    "tier": "auto"
+    "question": null,
+    "tier": "auto",
+    "triage": null
   },
   {
     "city": "Johnson Creek",
@@ -4229,7 +4661,9 @@
     "flags": [],
     "id": "pernat-s-premium-meats",
     "name": "Pernat's Premium Meats",
-    "tier": "auto"
+    "question": null,
+    "tier": "auto",
+    "triage": null
   },
   {
     "city": "Ixonia",
@@ -4249,7 +4683,9 @@
     "flags": [],
     "id": "pernats-of-ixonia",
     "name": "Pernats of Ixonia",
-    "tier": "auto"
+    "question": null,
+    "tier": "auto",
+    "triage": null
   },
   {
     "city": "Manitowoc",
@@ -4270,7 +4706,9 @@
     ],
     "id": "pine-river-dairy-inc",
     "name": "Pine River Dairy Inc",
-    "tier": "review"
+    "question": "no web research on file: does it sell cheese under its own name?",
+    "tier": "review",
+    "triage": "needs-eye"
   },
   {
     "city": "Newton",
@@ -4293,7 +4731,9 @@
     "flags": [],
     "id": "pine-river-pre-pack-inc",
     "name": "Pine River Pre Pack, Inc",
-    "tier": "auto"
+    "question": null,
+    "tier": "auto",
+    "triage": null
   },
   {
     "city": "Platteville",
@@ -4307,7 +4747,9 @@
     "flags": [],
     "id": "pioneer-sweets",
     "name": "Pioneer Sweets",
-    "tier": "auto"
+    "question": null,
+    "tier": "auto",
+    "triage": null
   },
   {
     "city": "Stevens Point",
@@ -4321,7 +4763,9 @@
     "flags": [],
     "id": "portesi-italian-food-inc",
     "name": "Portesi Italian Food, Inc.",
-    "tier": "auto"
+    "question": null,
+    "tier": "auto",
+    "triage": null
   },
   {
     "city": "Davenport",
@@ -4340,7 +4784,9 @@
     "flags": [],
     "id": "prairie-farms-dairy-inc",
     "name": "Prairie Farms Dairy, Inc",
-    "tier": "auto"
+    "question": null,
+    "tier": "auto",
+    "triage": null
   },
   {
     "city": "Mindoro",
@@ -4367,7 +4813,9 @@
     ],
     "id": "prairie-farms-dairy-inc-mindoro",
     "name": "Prairie Farms Dairy, Inc. - Mindoro",
-    "tier": "review"
+    "question": null,
+    "tier": "review",
+    "triage": "clear-upgrade"
   },
   {
     "city": "Shullsburg",
@@ -4389,7 +4837,9 @@
     ],
     "id": "prairie-farms-dairy-inc-shullsburg",
     "name": "Prairie Farms Dairy, Inc.",
-    "tier": "review"
+    "question": null,
+    "tier": "review",
+    "triage": "clear-upgrade"
   },
   {
     "city": "Marshfield",
@@ -4403,7 +4853,9 @@
     "flags": [],
     "id": "prestige-proteins-and-falcon-ingredients",
     "name": "Prestige Proteins and Falcon Ingredients",
-    "tier": "auto"
+    "question": null,
+    "tier": "auto",
+    "triage": null
   },
   {
     "city": "Gillett",
@@ -4417,7 +4869,9 @@
     "flags": [],
     "id": "primal-eats",
     "name": "Primal Eats",
-    "tier": "auto"
+    "question": null,
+    "tier": "auto",
+    "triage": null
   },
   {
     "city": "Milwaukee",
@@ -4431,7 +4885,9 @@
     "flags": [],
     "id": "purple-door-ice-cream-shoppe-llc",
     "name": "Purple Door Ice Cream Shoppe, LLC",
-    "tier": "auto"
+    "question": null,
+    "tier": "auto",
+    "triage": null
   },
   {
     "city": "La Crosse",
@@ -4445,7 +4901,9 @@
     "flags": [],
     "id": "ranison-candy-ice-cream",
     "name": "Ranison Candy & Ice Cream",
-    "tier": "auto"
+    "question": null,
+    "tier": "auto",
+    "triage": null
   },
   {
     "city": "Appleton",
@@ -4464,7 +4922,9 @@
     "flags": [],
     "id": "red-barn-family-farms",
     "name": "Red Barn Family Farms",
-    "tier": "auto"
+    "question": null,
+    "tier": "auto",
+    "triage": null
   },
   {
     "city": "Sturgeon Bay",
@@ -4478,7 +4938,9 @@
     "flags": [],
     "id": "renard-s-cheese",
     "name": "Renard's Cheese",
-    "tier": "auto"
+    "question": null,
+    "tier": "auto",
+    "triage": null
   },
   {
     "city": "Kaukauna",
@@ -4492,7 +4954,9 @@
     "flags": [],
     "id": "renew-it-cheese-ii",
     "name": "Renew It Cheese II",
-    "tier": "auto"
+    "question": null,
+    "tier": "auto",
+    "triage": null
   },
   {
     "city": "Colby",
@@ -4517,7 +4981,9 @@
     "flags": [],
     "id": "revela-foods-colby-llc",
     "name": "Welcome Dairy LLC",
-    "tier": "auto"
+    "question": null,
+    "tier": "auto",
+    "triage": null
   },
   {
     "city": "Monroe",
@@ -4531,7 +4997,9 @@
     "flags": [],
     "id": "rfs-cheese-llc",
     "name": "RFS Cheese, LLC",
-    "tier": "auto"
+    "question": null,
+    "tier": "auto",
+    "triage": null
   },
   {
     "city": "Eau Claire",
@@ -4545,7 +5013,9 @@
     "flags": [],
     "id": "roadside-ice-cream-diner",
     "name": "Roadside Ice Cream Diner",
-    "tier": "auto"
+    "question": null,
+    "tier": "auto",
+    "triage": null
   },
   {
     "city": "Shullsburg",
@@ -4572,7 +5042,9 @@
     "flags": [],
     "id": "roelli-cheese-company-inc",
     "name": "Roelli Cheese Company, Inc.",
-    "tier": "auto"
+    "question": null,
+    "tier": "auto",
+    "triage": null
   },
   {
     "city": "Shullsburg",
@@ -4586,10 +5058,12 @@
     "flags": [],
     "id": "rolling-hills-dairy-producers-cooperative",
     "name": "Rolling Hills Dairy Producers Cooperative",
-    "tier": "auto"
+    "question": null,
+    "tier": "auto",
+    "triage": null
   },
   {
-    "city": "Kewaunee",
+    "city": "Luxemburg",
     "classification": "creamery",
     "evidence": [
       {
@@ -4609,7 +5083,9 @@
     "flags": [],
     "id": "ron-s-wisconsin-cheese",
     "name": "Ron's Wisconsin Cheese",
-    "tier": "auto"
+    "question": null,
+    "tier": "auto",
+    "triage": null
   },
   {
     "city": "Algoma",
@@ -4632,7 +5108,9 @@
     "flags": [],
     "id": "rosewood-dairy-inc",
     "name": "Rosewood Dairy, Inc.",
-    "tier": "auto"
+    "question": null,
+    "tier": "auto",
+    "triage": null
   },
   {
     "city": "Columbus",
@@ -4653,7 +5131,9 @@
     ],
     "id": "royal-guernsey-creamery-llc",
     "name": "Royal Guernsey Creamery LLC",
-    "tier": "review"
+    "question": "no web research on file: does it sell cheese under its own name?",
+    "tier": "review",
+    "triage": "needs-eye"
   },
   {
     "city": "Middleton",
@@ -4667,7 +5147,9 @@
     "flags": [],
     "id": "saco-foods-and-hoosier-hill-farm",
     "name": "Saco Foods and Hoosier Hill Farm",
-    "tier": "auto"
+    "question": null,
+    "tier": "auto",
+    "triage": null
   },
   {
     "city": "Luxemburg",
@@ -4681,7 +5163,9 @@
     "flags": [],
     "id": "salmon-s-meat-products",
     "name": "Salmon's Meat Products",
-    "tier": "auto"
+    "question": null,
+    "tier": "auto",
+    "triage": null
   },
   {
     "city": "Waupun",
@@ -4708,10 +5192,12 @@
     "flags": [],
     "id": "saputo-cheese-usa",
     "name": "Saputo Cheese USA",
-    "tier": "auto"
+    "question": null,
+    "tier": "auto",
+    "triage": null
   },
   {
-    "city": "Hilbert",
+    "city": "Kiel",
     "classification": "creamery",
     "evidence": [
       {
@@ -4737,7 +5223,9 @@
     "flags": [],
     "id": "sargento-cheese-inc",
     "name": "Sargento Foods, Inc.",
-    "tier": "auto"
+    "question": null,
+    "tier": "auto",
+    "triage": null
   },
   {
     "city": "Plymouth",
@@ -4770,7 +5258,9 @@
     "flags": [],
     "id": "sartori-company",
     "name": "Sartori Cheese Company",
-    "tier": "auto"
+    "question": null,
+    "tier": "auto",
+    "triage": null
   },
   {
     "city": "Columbus",
@@ -4784,7 +5274,9 @@
     "flags": [],
     "id": "sassy-cow-creamery",
     "name": "Sassy Cow Creamery",
-    "tier": "auto"
+    "question": null,
+    "tier": "auto",
+    "triage": null
   },
   {
     "city": "Muscoda",
@@ -4798,7 +5290,9 @@
     "flags": [],
     "id": "scenic-central-milk-producers-coop",
     "name": "Scenic Central Milk Producers Coop",
-    "tier": "auto"
+    "question": null,
+    "tier": "auto",
+    "triage": null
   },
   {
     "city": "Madison",
@@ -4812,7 +5306,9 @@
     "flags": [],
     "id": "schoep-s-ice-cream",
     "name": "Schoep's Ice Cream",
-    "tier": "auto"
+    "question": null,
+    "tier": "auto",
+    "triage": null
   },
   {
     "city": "Green Bay",
@@ -4835,7 +5331,9 @@
     "flags": [],
     "id": "schreiber-foods-inc",
     "name": "Schreiber Foods, Inc.",
-    "tier": "auto"
+    "question": null,
+    "tier": "auto",
+    "triage": null
   },
   {
     "city": "Darlington",
@@ -4857,7 +5355,9 @@
     ],
     "id": "schroeder-kase",
     "name": "Schroeder Kase",
-    "tier": "review"
+    "question": null,
+    "tier": "review",
+    "triage": "clear-upgrade"
   },
   {
     "city": "Chilton",
@@ -4871,7 +5371,9 @@
     "flags": [],
     "id": "scoops-ice-cream-house",
     "name": "Scoops Ice Cream House",
-    "tier": "auto"
+    "question": null,
+    "tier": "auto",
+    "triage": null
   },
   {
     "city": "Sun Prairie",
@@ -4893,7 +5395,9 @@
     ],
     "id": "scott-s-of-wisconsin",
     "name": "Scott's Of Wisconsin",
-    "tier": "review"
+    "question": null,
+    "tier": "review",
+    "triage": "clear-upgrade"
   },
   {
     "city": "Brookfield",
@@ -4907,7 +5411,9 @@
     "flags": [],
     "id": "scratch-ice-cream",
     "name": "Scratch Ice Cream",
-    "tier": "auto"
+    "question": null,
+    "tier": "auto",
+    "triage": null
   },
   {
     "city": "De Pere",
@@ -4932,7 +5438,9 @@
     "flags": [],
     "id": "scray-s-cheese-co",
     "name": "Scray Cheese Company",
-    "tier": "auto"
+    "question": null,
+    "tier": "auto",
+    "triage": null
   },
   {
     "city": "La Crosse",
@@ -4946,7 +5454,9 @@
     "flags": [],
     "id": "select-custom-solutions",
     "name": "Select Custom Solutions",
-    "tier": "auto"
+    "question": null,
+    "tier": "auto",
+    "triage": null
   },
   {
     "city": "Union Grove",
@@ -4960,7 +5470,9 @@
     "flags": [],
     "id": "silo-view-creamery-llc",
     "name": "Silo View Creamery LLC",
-    "tier": "auto"
+    "question": null,
+    "tier": "auto",
+    "triage": null
   },
   {
     "city": "Monticello",
@@ -4979,7 +5491,9 @@
     "flags": [],
     "id": "silver-lewis-cheese-factory-cooperative",
     "name": "Silver Lewis Cheese Factory Cooperative",
-    "tier": "auto"
+    "question": null,
+    "tier": "auto",
+    "triage": null
   },
   {
     "city": "Reeseville",
@@ -4998,7 +5512,9 @@
     "flags": [],
     "id": "specialty-cheese-company-inc",
     "name": "Specialty Cheese Company, Inc",
-    "tier": "auto"
+    "question": null,
+    "tier": "auto",
+    "triage": null
   },
   {
     "city": "Beloit",
@@ -5012,7 +5528,9 @@
     "flags": [],
     "id": "spray-tek-llc",
     "name": "Spray - Tek, LLC.",
-    "tier": "auto"
+    "question": null,
+    "tier": "auto",
+    "triage": null
   },
   {
     "city": "Oconto Falls",
@@ -5037,7 +5555,9 @@
     "flags": [],
     "id": "springside-artisan-cheese-llc",
     "name": "Springside Cheese Corporation",
-    "tier": "auto"
+    "question": null,
+    "tier": "auto",
+    "triage": null
   },
   {
     "city": "Osseo",
@@ -5059,7 +5579,9 @@
     ],
     "id": "st-isidore-s-dairy",
     "name": "St. Isidore's Dairy",
-    "tier": "review"
+    "question": null,
+    "tier": "review",
+    "triage": "clear-upgrade"
   },
   {
     "city": "Coloma",
@@ -5080,7 +5602,9 @@
     ],
     "id": "stoneridge-wholesale-division-llc",
     "name": "StoneRidge Meat & Country Market",
-    "tier": "review"
+    "question": "no web research on file: does it sell cheese under its own name?",
+    "tier": "review",
+    "triage": "needs-eye"
   },
   {
     "city": "Plain",
@@ -5100,7 +5624,9 @@
     "flags": [],
     "id": "straka-meats-inc",
     "name": "Straka Meats, Inc.",
-    "tier": "auto"
+    "question": null,
+    "tier": "auto",
+    "triage": null
   },
   {
     "city": "Manawa",
@@ -5114,7 +5640,9 @@
     "flags": [],
     "id": "sturm-foods",
     "name": "Sturm Foods",
-    "tier": "auto"
+    "question": null,
+    "tier": "auto",
+    "triage": null
   },
   {
     "city": "Gays Mills",
@@ -5128,7 +5656,9 @@
     "flags": [],
     "id": "sunny-ridge-creamery",
     "name": "Sunny Ridge Creamery",
-    "tier": "auto"
+    "question": null,
+    "tier": "auto",
+    "triage": null
   },
   {
     "city": "Evansville",
@@ -5142,7 +5672,9 @@
     "flags": [],
     "id": "swiss-family-smokehouse",
     "name": "Swiss Family Smokehouse",
-    "tier": "auto"
+    "question": null,
+    "tier": "auto",
+    "triage": null
   },
   {
     "city": "Boyceville",
@@ -5164,7 +5696,9 @@
     ],
     "id": "taste-see-creamery-llc",
     "name": "Taste & See Creamery LLC",
-    "tier": "review"
+    "question": "the research found a brand with less than high confidence: check the link",
+    "tier": "review",
+    "triage": "needs-eye"
   },
   {
     "city": "Washburn",
@@ -5178,7 +5712,9 @@
     "flags": [],
     "id": "tetzner-dairy",
     "name": "Tetzner Dairy",
-    "tier": "auto"
+    "question": null,
+    "tier": "auto",
+    "triage": null
   },
   {
     "city": "Kohler",
@@ -5192,7 +5728,9 @@
     "flags": [],
     "id": "the-american-club",
     "name": "The American Club",
-    "tier": "auto"
+    "question": null,
+    "tier": "auto",
+    "triage": null
   },
   {
     "city": "Waterloo",
@@ -5206,7 +5744,9 @@
     "flags": [],
     "id": "the-deli-source",
     "name": "The Deli Source",
-    "tier": "auto"
+    "question": null,
+    "tier": "auto",
+    "triage": null
   },
   {
     "city": "La Crosse",
@@ -5220,7 +5760,9 @@
     "flags": [],
     "id": "the-pearl-ice-cream-parlor",
     "name": "The Pearl Ice Cream Parlor",
-    "tier": "auto"
+    "question": null,
+    "tier": "auto",
+    "triage": null
   },
   {
     "city": "Kiel",
@@ -5234,7 +5776,9 @@
     "flags": [],
     "id": "thiel-distribution-center-inc",
     "name": "Thiel Distribution Center, Inc.",
-    "tier": "auto"
+    "question": null,
+    "tier": "auto",
+    "triage": null
   },
   {
     "city": "Weyauwega",
@@ -5256,7 +5800,9 @@
     ],
     "id": "topp-cheese",
     "name": "Topp Cheese",
-    "tier": "review"
+    "question": "the research did not settle whether it sells under its own name",
+    "tier": "review",
+    "triage": "needs-eye"
   },
   {
     "city": "Greenville",
@@ -5270,7 +5816,9 @@
     "flags": [],
     "id": "tria-frog-treats-llc",
     "name": "Tria Frog Treats LLC",
-    "tier": "auto"
+    "question": null,
+    "tier": "auto",
+    "triage": null
   },
   {
     "city": "Boscobel",
@@ -5290,7 +5838,9 @@
     "flags": [],
     "id": "truvant-north",
     "name": "Truvant North",
-    "tier": "auto"
+    "question": null,
+    "tier": "auto",
+    "triage": null
   },
   {
     "city": "Freedom",
@@ -5312,7 +5862,9 @@
     ],
     "id": "two-guernsey-girls-creamery-llc",
     "name": "Two Guernsey Girls Creamery LLC",
-    "tier": "review"
+    "question": null,
+    "tier": "review",
+    "triage": "clear-upgrade"
   },
   {
     "city": "Fremont",
@@ -5339,7 +5891,9 @@
     "flags": [],
     "id": "union-star-corp",
     "name": "Union Star, Corp.",
-    "tier": "auto"
+    "question": null,
+    "tier": "auto",
+    "triage": null
   },
   {
     "city": "Dodgeville",
@@ -5366,7 +5920,9 @@
     "flags": [],
     "id": "uplands-cheese-company",
     "name": "Uplands Cheese Company",
-    "tier": "auto"
+    "question": null,
+    "tier": "auto",
+    "triage": null
   },
   {
     "city": "Browntown",
@@ -5393,7 +5949,9 @@
     "flags": [],
     "id": "v-v-supremo-foods-inc",
     "name": "V & V Supremo Foods, Inc.",
-    "tier": "auto"
+    "question": null,
+    "tier": "auto",
+    "triage": null
   },
   {
     "city": "Lancaster",
@@ -5407,7 +5965,9 @@
     "flags": [],
     "id": "vesperman-farms",
     "name": "Vesperman Farms",
-    "tier": "auto"
+    "question": null,
+    "tier": "auto",
+    "triage": null
   },
   {
     "city": "Monroe",
@@ -5430,7 +5990,9 @@
     "flags": [],
     "id": "w-w-dairy-llc",
     "name": "W&W Dairy, LLC",
-    "tier": "auto"
+    "question": null,
+    "tier": "auto",
+    "triage": null
   },
   {
     "city": "Kewaunee",
@@ -5449,7 +6011,9 @@
     "flags": [],
     "id": "wakker-cheese-llc",
     "name": "Wakker Cheese LLC",
-    "tier": "auto"
+    "question": null,
+    "tier": "auto",
+    "triage": null
   },
   {
     "city": "Waupun",
@@ -5463,7 +6027,9 @@
     "flags": [],
     "id": "waupun-dairy",
     "name": "Waupun Dairy",
-    "tier": "auto"
+    "question": null,
+    "tier": "auto",
+    "triage": null
   },
   {
     "city": "Marshfield",
@@ -5477,7 +6043,9 @@
     "flags": [],
     "id": "weber-farm-store",
     "name": "Weber Farm Store",
-    "tier": "auto"
+    "question": null,
+    "tier": "auto",
+    "triage": null
   },
   {
     "city": "Hayward",
@@ -5491,7 +6059,9 @@
     "flags": [],
     "id": "west-s-hayward-dairy",
     "name": "West's Hayward Dairy",
-    "tier": "auto"
+    "question": null,
+    "tier": "auto",
+    "triage": null
   },
   {
     "city": "Westby",
@@ -5514,7 +6084,9 @@
     "flags": [],
     "id": "westby-cooperative-creamery",
     "name": "Westby Cooperative Creamery",
-    "tier": "auto"
+    "question": null,
+    "tier": "auto",
+    "triage": null
   },
   {
     "city": "Cazenovia",
@@ -5528,7 +6100,9 @@
     "flags": [],
     "id": "weston-school-district",
     "name": "Weston School District",
-    "tier": "auto"
+    "question": null,
+    "tier": "auto",
+    "triage": null
   },
   {
     "city": "Sun Prairie",
@@ -5555,7 +6129,9 @@
     ],
     "id": "weyauwega-cheese",
     "name": "Weyauwega Cheese",
-    "tier": "review"
+    "question": "a consumer brand, but no cheese on its licence: is it a maker, or a packer and seller of others' cheese?",
+    "tier": "review",
+    "triage": "needs-eye"
   },
   {
     "city": "Weyauwega",
@@ -5578,7 +6154,9 @@
     "flags": [],
     "id": "weyauwega-star-dairy-inc",
     "name": "Weyauwega Star Dairy, Inc.",
-    "tier": "auto"
+    "question": null,
+    "tier": "auto",
+    "triage": null
   },
   {
     "city": "Mount Horeb",
@@ -5605,7 +6183,9 @@
     ],
     "id": "white-jasmine-llc",
     "name": "White Jasmine LLC",
-    "tier": "review"
+    "question": "a consumer brand, but no cheese on its licence: is it a maker, or a packer and seller of others' cheese?",
+    "tier": "review",
+    "triage": "needs-eye"
   },
   {
     "city": "Theresa",
@@ -5632,7 +6212,9 @@
     "flags": [],
     "id": "widmer-s-cheese-cellars-inc",
     "name": "Widmer's Cheese Cellars, Inc.",
-    "tier": "auto"
+    "question": null,
+    "tier": "auto",
+    "triage": null
   },
   {
     "city": "Howard",
@@ -5651,7 +6233,9 @@
     "flags": [],
     "id": "winona-foods-inc",
     "name": "Winona Foods, Inc.",
-    "tier": "auto"
+    "question": null,
+    "tier": "auto",
+    "triage": null
   },
   {
     "city": "Kaukauna",
@@ -5678,7 +6262,9 @@
     ],
     "id": "wisconsin-aging-grading-cheese-inc",
     "name": "Wisconsin Aging & Grading Cheese, Inc",
-    "tier": "review"
+    "question": "a consumer brand, but no cheese on its licence: is it a maker, or a packer and seller of others' cheese?",
+    "tier": "review",
+    "triage": "needs-eye"
   },
   {
     "city": "Oregon",
@@ -5692,7 +6278,9 @@
     "flags": [],
     "id": "wisconsin-cheese-company",
     "name": "Wisconsin Cheese Company",
-    "tier": "auto"
+    "question": null,
+    "tier": "auto",
+    "triage": null
   },
   {
     "city": "Monroe",
@@ -5715,7 +6303,9 @@
     "flags": [],
     "id": "wisconsin-cheese-group-llc",
     "name": "Wisconsin Cheese Group, LLC",
-    "tier": "auto"
+    "question": null,
+    "tier": "auto",
+    "triage": null
   },
   {
     "city": "Milwaukee",
@@ -5729,7 +6319,9 @@
     "flags": [],
     "id": "wisconsin-cheese-mart",
     "name": "Wisconsin Cheese Mart",
-    "tier": "auto"
+    "question": null,
+    "tier": "auto",
+    "triage": null
   },
   {
     "city": "Waupun",
@@ -5743,7 +6335,9 @@
     "flags": [],
     "id": "wisconsin-dairy-distributing",
     "name": "Wisconsin Dairy Distributing",
-    "tier": "auto"
+    "question": null,
+    "tier": "auto",
+    "triage": null
   },
   {
     "city": "Mauston",
@@ -5765,7 +6359,9 @@
     ],
     "id": "wisconsin-pride-cheese-co-inc",
     "name": "Wisconsin Pride Cheese Co. Inc.",
-    "tier": "review"
+    "question": "the research found a brand with less than high confidence: check the link",
+    "tier": "review",
+    "triage": "needs-eye"
   },
   {
     "city": "Plano",
@@ -5784,7 +6380,9 @@
     "flags": [],
     "id": "wisconsin-s-finest",
     "name": "Wisconsin's Finest",
-    "tier": "auto"
+    "question": null,
+    "tier": "auto",
+    "triage": null
   },
   {
     "city": "Darlington",
@@ -5804,7 +6402,9 @@
     "flags": [],
     "id": "wisconsin-whey-protein-inc",
     "name": "Wisconsin Whey Protein Inc.",
-    "tier": "auto"
+    "question": null,
+    "tier": "auto",
+    "triage": null
   },
   {
     "city": "Auburndale",
@@ -5823,7 +6423,9 @@
     "flags": [],
     "id": "wiskerchen-cheese-inc",
     "name": "Wiskerchen Cheese, Inc.",
-    "tier": "auto"
+    "question": null,
+    "tier": "auto",
+    "triage": null
   },
   {
     "city": "Wisconsin Rapids",
@@ -5837,7 +6439,9 @@
     "flags": [],
     "id": "wow-logistics-company",
     "name": "Wow Logistics Company",
-    "tier": "auto"
+    "question": null,
+    "tier": "auto",
+    "triage": null
   },
   {
     "city": "Cadott",
@@ -5856,7 +6460,9 @@
     "flags": [],
     "id": "yellowstone-cheese-inc",
     "name": "Yellowstone Cheese, Inc.",
-    "tier": "auto"
+    "question": null,
+    "tier": "auto",
+    "triage": null
   },
   {
     "city": "South Wayne",
@@ -5875,6 +6481,8 @@
     "flags": [],
     "id": "zimmerman-cheese-company-inc",
     "name": "Zimmerman Cheese Company, Inc.",
-    "tier": "auto"
+    "question": null,
+    "tier": "auto",
+    "triage": null
   }
 ]

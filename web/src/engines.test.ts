@@ -1,3 +1,4 @@
+import { QUIZ, formatAnswers, parseAnswers, quizMatches } from "./quiz";
 import { sponsorHref } from "./count";
 import { describe, expect, it } from "vitest";
 import type { Award, Cheese, Creamery, WeeklyTrio } from "./types";
@@ -358,5 +359,50 @@ describe("sponsorHref", () => {
     expect(tagged.searchParams.get("utm_source")).toBe("wausaupilotandreview");
     expect(tagged.searchParams.get("utm_campaign")).toBe("cheese-census-weekly-three");
     expect(tagged.hash).toBe("#cheese");
+  });
+});
+
+describe("the match quiz", () => {
+  const pool = [
+    cheese({ id: "a--mild-colby", creamery_id: "a", family: "colby_jack", texture: "semi_soft", flavor: ["mild", "milky"] }),
+    cheese({ id: "b--mild-colby", creamery_id: "b", family: "colby_jack", texture: "semi_soft", flavor: ["mild", "milky"] }),
+    cheese({ id: "b--havarti", creamery_id: "b", family: "semi_soft_table", texture: "semi_soft", flavor: ["buttery", "creamy"] }),
+    cheese({ id: "c--pepper-jack", creamery_id: "c", family: "colby_jack", texture: "semi_soft", flavor: ["mild", "peppery"], add_ins: ["jalapeno"] }),
+    cheese({ id: "d--aged-blue", creamery_id: "d", family: "blue", texture: "semi_hard", flavor: ["sharp", "pungent"] }),
+  ];
+  const none = () => 0;
+  // mild · sliced · nutty · plain · familiar
+  const mild = [0, 1, 0, 0, 0];
+
+  it("reads its answers back from a link and stops at the first bad one", () => {
+    expect(parseAnswers(formatAnswers(mild))).toEqual(mild);
+    expect(parseAnswers("0.1.9.0.0")).toEqual([0, 1]);
+    expect(parseAnswers("0.1.0.0.0.0.0")).toHaveLength(QUIZ.length);
+    expect(parseAnswers(null)).toEqual([]);
+  });
+
+  it("answers nothing until all five are in", () => {
+    expect(quizMatches([0, 1], pool, none)).toEqual([]);
+  });
+
+  it("is stable, and never repeats a maker or a mirrored name", () => {
+    const first = quizMatches(mild, pool, none).map((m) => m.cheese.id);
+    expect(quizMatches(mild, [...pool].reverse(), none).map((m) => m.cheese.id)).toEqual(first);
+    expect(first[0]).toBe("a--mild-colby");
+    expect(first).not.toContain("b--mild-colby");
+    expect(new Set(first.map((id) => id.split("--")[0])).size).toBe(first.length);
+  });
+
+  it("lets awards break a tie but never outrank fit", () => {
+    const wins = (id: string) => (id === "b--mild-colby" ? 5 : id === "d--aged-blue" ? 50 : 0);
+    const ids = quizMatches(mild, pool, wins).map((m) => m.cheese.id);
+    expect(ids[0]).toBe("b--mild-colby");
+    expect(ids).not.toContain("d--aged-blue");
+  });
+
+  it("gives heat to a reader who asked for heat, and says why", () => {
+    const [top] = quizMatches([0, 1, 3, 2, 0], pool, none);
+    expect(top.cheese.id).toBe("c--pepper-jack");
+    expect(top.because).toContain("some heat");
   });
 });

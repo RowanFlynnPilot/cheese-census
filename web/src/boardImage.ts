@@ -27,6 +27,9 @@ async function rasterise(svg: SVGSVGElement, width: number, height: number) {
   return img;
 }
 
+const BOARD_TITLE = "My Wisconsin cheese board";
+const fileName = (title: string) => title.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
+
 function fit(ctx: CanvasRenderingContext2D, text: string, max: number): string {
   if (ctx.measureText(text).width <= max) return text;
   let t = text;
@@ -34,7 +37,11 @@ function fit(ctx: CanvasRenderingContext2D, text: string, max: number): string {
   return `${t.trimEnd()}…`;
 }
 
-export async function boardImage(svg: SVGSVGElement, lines: BoardLine[]): Promise<Blob> {
+export async function boardImage(
+  svg: SVGSVGElement,
+  lines: BoardLine[],
+  title = BOARD_TITLE,
+): Promise<Blob> {
   const box = svg.viewBox.baseVal;
   const artW = W - PAD * 2 + 40;
   const artH = Math.round((artW * box.height) / box.width);
@@ -70,7 +77,7 @@ export async function boardImage(svg: SVGSVGElement, lines: BoardLine[]): Promis
 
   ctx.fillStyle = "#1d2321";
   ctx.font = "600 72px Fraunces, Georgia, serif";
-  ctx.fillText("My Wisconsin cheese board", PAD, 190);
+  ctx.fillText(title, PAD, 190);
 
   ctx.drawImage(art, PAD - 20, 236, artW, artH);
 
@@ -116,17 +123,18 @@ export async function saveBoardImage(
   svg: SVGSVGElement,
   lines: BoardLine[],
   url: string,
+  title = BOARD_TITLE,
 ): Promise<SaveResult> {
   let blob: Blob;
   try {
-    blob = await boardImage(svg, lines);
+    blob = await boardImage(svg, lines, title);
   } catch {
     return "failed";
   }
-  const file = new File([blob], "my-wisconsin-cheese-board.png", { type: "image/png" });
+  const file = new File([blob], `${fileName(title)}.png`, { type: "image/png" });
   if (hasShareSheet() && navigator.canShare?.({ files: [file] })) {
     try {
-      await navigator.share({ files: [file], title: "My Wisconsin cheese board", url });
+      await navigator.share({ files: [file], title, url });
       return "shared";
     } catch (e) {
       if (e instanceof DOMException && e.name === "AbortError") return "dismissed";

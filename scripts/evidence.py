@@ -545,12 +545,37 @@ def main() -> None:
                 tier = "review"
                 flags.append("has master cheesemakers or championship awards — worth an editorial look")
 
+        # A reading order for the editor, review tier only: rows where the
+        # evidence points one way come apart from rows that need a judgment.
+        # It decides nothing; promote.py never reads it.
+        triage = question = None
+        if tier == "review":
+            verdict = note.get("verdict") if note else None
+            confidence = note.get("confidence") if note else None
+            if verdict == "consumer_brand" and confidence == "high" and cheese_made:
+                triage = "clear-upgrade"
+            elif verdict == "no_consumer_presence" and confidence in ("high", "medium"):
+                triage = "clear-keep"
+            else:
+                triage = "needs-eye"
+                if note is None:
+                    question = "no web research on file: does it sell cheese under its own name?"
+                elif verdict == "consumer_brand" and not cheese_made:
+                    question = ("a consumer brand, but no cheese on its licence: "
+                                "is it a maker, or a packer and seller of others' cheese?")
+                elif verdict == "consumer_brand":
+                    question = "the research found a brand with less than high confidence: check the link"
+                else:
+                    question = "the research did not settle whether it sells under its own name"
+
         classification_rows.append({
             "id": company.id,
             "name": company.name,
             "city": company.city,
             "classification": decision,
             "tier": tier,
+            "triage": triage,
+            "question": question,
             "flags": flags,
             "evidence": evidence,
         })
@@ -570,6 +595,8 @@ def main() -> None:
     cl = collections.Counter((r["classification"], r["tier"]) for r in classification_rows)
     print("evidence: crosswalk rows:", dict(xw))
     print("evidence: classifications:", dict(cl))
+    print("evidence: review triage:", dict(collections.Counter(
+        r["triage"] for r in classification_rows if r["triage"])))
     blockers = [r for r in crosswalk_rows
                 if r["source"] in ("masters", "contests")
                 and r["creamery_id"] is None and not r["excluded"]]

@@ -59,27 +59,40 @@ function FlavorWheel({ flavor, against, className }: Props) {
         if (has.has(term)) {
           const shared = !base || base.has(term);
           return shared ? (
-            <path key={term} d={petal(i, 15, 47)} fill={color} />
-          ) : (
             <path
               key={term}
-              d={petal(i, 16.5, 45.5)}
-              fill="#fff"
-              stroke={color}
-              strokeWidth="3"
+              d={petal(i, 15, 47)}
+              fill={color}
+              stroke={EDGE}
+              strokeWidth="1.3"
               strokeLinejoin="round"
             />
+          ) : (
+            <g key={term}>
+              <path
+                d={petal(i, 16.5, 45.5)}
+                fill="#fff"
+                stroke={color}
+                strokeWidth="3"
+                strokeLinejoin="round"
+              />
+              <path d={petal(i, 15, 47)} fill="none" stroke={EDGE} strokeWidth="1.3" strokeLinejoin="round" />
+            </g>
           );
         }
         return (
           <g key={term}>
             <path d={petal(i, 15, 47)} fill="#e6dfcf" />
-            {base?.has(term) && <path d={petal(i, 15, 31)} fill="#7f8a86" />}
+            {base?.has(term) && <path d={petal(i, 15, 31)} fill="#5b6663" />}
           </g>
         );
       })}
     </svg>
   );
 }
+
+/** The pale petal colours do not reach 3:1 against the empty track, so a
+ *  petal that is present carries an ink edge; an absent one has none. */
+const EDGE = "#1d2321";
 
 export default memo(FlavorWheel);

@@ -248,3 +248,24 @@ test("the numbers page counts the census and opens the records", async ({ page }
   await expect(page).toHaveURL(/view=cheeses/);
   await expect(page).toHaveURL(/family=blue/);
 });
+
+test("the match quiz asks five questions and its link is the result", async ({ page }) => {
+  await page.goto("/cheese-census/?view=cheeses");
+  await page.getByRole("button", { name: /match quiz/ }).click();
+  for (const answer of ["Mild and easy", "Sliced or melted", "Smoky or peppery", "Some heat", "A familiar favorite"]) {
+    await page.getByRole("button", { name: answer, exact: true }).click();
+  }
+  await expect(page.getByRole("heading", { name: "Three cheeses for you" })).toBeVisible();
+  await expect(page.locator(".quiz-result")).toHaveCount(3);
+  await expect(page).toHaveURL(/view=quiz&quiz=0\.1\.3\.2\.0/);
+  const names = await page.locator(".quiz-name").allTextContents();
+
+  // The same link, opened cold, gives the same three.
+  await page.goto("/cheese-census/?view=quiz&quiz=0.1.3.2.0");
+  await expect(page.locator(".quiz-name")).toHaveText(names);
+
+  // A result opens its record in the catalog.
+  await page.locator(".quiz-result").first().click();
+  await expect(page).toHaveURL(/view=cheeses#.+--.+/);
+});
+
